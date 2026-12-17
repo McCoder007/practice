@@ -6,6 +6,8 @@ export type NailExamGroupHistoryEntry = {
   bestScore: number
   lastScore: number
   total: number
+  /** When the last quiz on this group finished (ms since 1970). Missing on older saved entries. */
+  lastAt?: number
 }
 
 export type NailExamGroupHistory = Record<string, NailExamGroupHistoryEntry>
@@ -36,7 +38,11 @@ function isLegacyHistoryEntry(value: unknown): value is Omit<NailExamGroupHistor
 function isHistoryEntry(value: unknown): value is NailExamGroupHistoryEntry {
   if (!isLegacyHistoryEntry(value)) return false
   const lastScore = (value as Partial<NailExamGroupHistoryEntry>).lastScore
-  return lastScore === undefined || (isNonNegativeInteger(lastScore) && lastScore <= value.total)
+  const lastAt = (value as Partial<NailExamGroupHistoryEntry>).lastAt
+  return (
+    (lastScore === undefined || (isNonNegativeInteger(lastScore) && lastScore <= value.total)) &&
+    (lastAt === undefined || (isNonNegativeInteger(lastAt) && lastAt > 0))
+  )
 }
 
 // Older stored entries predate `lastScore`; fall back to `bestScore` so existing history keeps working.
@@ -69,6 +75,7 @@ export function nextNailExamGroupHistoryEntry(
   previous: NailExamGroupHistoryEntry | undefined,
   correct: number,
   total: number,
+  completedAt: number = Date.now(),
 ): NailExamGroupHistoryEntry {
   const safeTotal = Math.max(1, Math.floor(total))
   const safeCorrect = Math.min(safeTotal, Math.max(0, Math.floor(correct)))
@@ -80,6 +87,25 @@ export function nextNailExamGroupHistoryEntry(
     bestScore: Math.max(compatiblePrevious?.bestScore ?? 0, safeCorrect),
     lastScore: safeCorrect,
     total: safeTotal,
+    lastAt: Math.floor(completedAt),
+  }
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+/** "today", "yesterday", "3 days ago", then "Dec 14" (with the year once it's a different year). */
+export function lastTakenLabel(lastAt: number, now: number = Date.now()): { en: string; zh: string } {
+  const then = new Date(lastAt)
+  const today = new Date(now)
+  const startOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+  const days = Math.round((startOf(today) - startOf(then)) / 86_400_000)
+  if (days <= 0) return { en: "today", zh: "今天" }
+  if (days === 1) return { en: "yesterday", zh: "昨天" }
+  if (days < 7) return { en: `${days} days ago`, zh: `${days} 天前` }
+  const sameYear = then.getFullYear() === today.getFullYear()
+  return {
+    en: `${MONTHS[then.getMonth()]} ${then.getDate()}${sameYear ? "" : `, ${then.getFullYear()}`}`,
+    zh: `${sameYear ? "" : `${then.getFullYear()}年`}${then.getMonth() + 1}月${then.getDate()}日`,
   }
 }
 

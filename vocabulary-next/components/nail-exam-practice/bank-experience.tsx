@@ -32,6 +32,7 @@ import {
 import { loadPracticeQuestions as loadOfficialQuestions } from "@/data/official-exam-quiz/loadChapter"
 import { loadMiladyReviewQuestions } from "@/data/milady-review/loadChapter"
 import { loadKellyNailSchoolQuestions } from "@/data/kelly-nail-school/loadQuestions"
+import { loadKellyPangQuestions } from "@/data/kelly-pang-portal/loadQuestions"
 import { loadExamTopicQuestions, type ExamTopicQuestion } from "@/data/nic-domain-practice/loadQuestions"
 import { assertPlayablePool, drawPracticeSession, fisherYatesShuffle, shuffleQuestionChoices } from "@/lib/exam-quiz-reel"
 import {
@@ -72,6 +73,9 @@ async function loadBankPool(bank: NailExamBank): Promise<ExamQuestion[]> {
   }
   if (bank.pool === "exam-topics") {
     return loadExamTopicQuestions()
+  }
+  if (bank.pool === "kelly-pang") {
+    return loadKellyPangQuestions()
   }
   const [questions, held] = await Promise.all([loadPracticeQuestions(), loadQuestionsToReview()])
   assertPlayablePool(questions, [
