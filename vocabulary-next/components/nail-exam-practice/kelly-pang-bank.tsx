@@ -34,6 +34,7 @@ export function KellyPangBank({ bankId }: { bankId: NailExamBankId }) {
       showChinese={showChinese}
       chineseToggleInline={<ExamQuizChineseToggle placement="inline" />}
       chineseToggleFixed={<ExamQuizChineseToggle />}
+      shuffleQuestionOrder
       listHeader={header}
     />
   )
