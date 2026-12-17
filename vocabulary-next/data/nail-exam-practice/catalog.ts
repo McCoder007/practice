@@ -74,6 +74,9 @@ export type NailExamBank = {
   randomOptions: readonly NailExamRandomOption[]
   originalHref?: string
   originalViewerHref?: string
+  /** Put before the bank and quiz names saved for the usage page, so a section
+   * whose topic names look like another section's can be told apart there. */
+  reportPrefix?: string
 }
 
 function groupCountFor(approvedCount: number): number {
@@ -557,6 +560,7 @@ function buildKellyPangBank(topic: KellyPangTopic, index: number): NailExamBank 
     href: topic.href,
     internalSourceName: `${KELLY_PANG_SOURCE_NAME} — ${topic.title.en}`,
     pool: "kelly-pang",
+    reportPrefix: "Kelly Pang",
     // Question ids are kp-<topic order>-NNN, e.g. kp-1-001.
     idPrefix: `kp-${topic.order}-`,
     approvedCount: topic.questionCount,
@@ -654,6 +658,16 @@ export function sliceBankGroup<T extends { id: string }>(
   return pool
     .filter((question) => question.id.startsWith(bank.idPrefix))
     .slice(offset, offset + resolvedChunkSize)
+}
+
+/** "Kelly Pang · Tools and Equipment Q1–20" for a bank with a report prefix; the text unchanged otherwise. */
+export function withReportPrefix(bank: NailExamBank, text: string): string {
+  return bank.reportPrefix ? `${bank.reportPrefix} · ${text}` : text
+}
+
+/** The bank name saved with each quiz for the usage page. */
+export function bankReportName(bank: NailExamBank): string {
+  return withReportPrefix(bank, bank.publicName.en)
 }
 
 export function bankSummaryLine(bank: NailExamBank): LocalizedText {
