@@ -21,7 +21,12 @@ import {
   type NailExamRandomOption,
   type StudyFormatId,
 } from "@/data/nail-exam-practice/catalog"
-import { nailExamGroupHistoryId, type NailExamGroupHistory } from "@/lib/nail-exam-practice-history"
+import {
+  lastTakenLabel,
+  nailExamGroupHistoryId,
+  type NailExamGroupHistory,
+  type NailExamGroupHistoryEntry,
+} from "@/lib/nail-exam-practice-history"
 import { cn } from "@/lib/utils"
 
 /** Short names for the switch, so it fits next to the section label. */
@@ -34,6 +39,28 @@ const SECTIONS = {
   sets: { en: "Practice sets", zh: "练习" },
   tests: { en: "Choose a test", zh: "选择测试" },
 } as const
+
+/** "3 times · 2 days ago · best 18/20", plus the same in Chinese when ZH is on. */
+function GroupStats({ entry, showChinese }: { entry: NailExamGroupHistoryEntry; showChinese: boolean }) {
+  const when = entry.lastAt ? lastTakenLabel(entry.lastAt) : null
+  const best = entry.attempts > 1 && entry.bestScore > entry.lastScore ? `${entry.bestScore}/${entry.total}` : null
+  const en = [
+    entry.attempts === 1 ? "1 time" : `${entry.attempts} times`,
+    when?.en,
+    best && `best ${best}`,
+  ]
+  const zh = [`做过 ${entry.attempts} 次`, when?.zh, best && `最高 ${best}`]
+  return (
+    <>
+      <span className="block">{en.filter(Boolean).join(" · ")}</span>
+      {showChinese && (
+        <span className="block" lang="zh-Hans">
+          {zh.filter(Boolean).join(" · ")}
+        </span>
+      )}
+    </>
+  )
+}
 
 export type BankListHeader = {
   title: LocalizedText
@@ -48,7 +75,7 @@ export type BankListHeader = {
 
 /**
  * The clean-list version of a bank screen: one row per question group with
- * the best score, one Quiz / Cards switch for all groups, and random tests
+ * its quiz history (times taken, when, last and best score), one Quiz / Cards switch for all groups, and random tests
  * as rows. Used by the Prov Exam Topics pages.
  */
 export function NailExamBankListMenu({
@@ -153,7 +180,7 @@ export function NailExamBankListMenu({
                 format === "multiple-choice"
                   ? groupHistory[nailExamGroupHistoryId(bank.id, range.start, range.end)]
                   : undefined
-              const perfect = (entry?.perfect ?? 0) > 0
+              const perfectLast = entry !== undefined && entry.lastScore === entry.total
               return (
                 <CleanListButtonRow
                   key={range.offset}
@@ -172,16 +199,25 @@ export function NailExamBankListMenu({
                   title={label}
                   showChinese={showChinese}
                   chineseBelow
+                  meta={entry ? <GroupStats entry={entry} showChinese={showChinese} /> : undefined}
                   trailing={
                     entry ? (
                       <span
                         className={cn(
-                          "flex items-center gap-1 font-semibold",
-                          perfect ? "text-emerald-700 dark:text-emerald-400" : "text-slate-600 dark:text-slate-300",
+                          "flex items-center gap-1 tabular-nums",
+                          perfectLast ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400",
                         )}
+                        aria-label={`Last score ${entry.lastScore} out of ${entry.total}`}
                       >
-                        {perfect && <Check className="size-4" strokeWidth={3} aria-hidden />}
-                        Best {entry.bestScore}/{entry.total}
+                        {perfectLast ? <Check className="size-4" strokeWidth={3} aria-hidden /> : "Last"}
+                        <span
+                          className={cn(
+                            "text-[15px] font-semibold",
+                            perfectLast ? "" : "text-slate-900 dark:text-white",
+                          )}
+                        >
+                          {entry.lastScore}/{entry.total}
+                        </span>
                       </span>
                     ) : (
                       range.count
