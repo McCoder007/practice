@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { cn } from "@/lib/utils"
-import { getOfflineStatus, offlineState, savingPercent, type OfflineStatus } from "@/lib/offline-study"
+import { OFFLINE_STUDY_ENABLED, getOfflineStatus, offlineState, savingPercent, type OfflineStatus } from "@/lib/offline-study"
 
 interface MenuItem {
   title: string
@@ -106,7 +106,7 @@ export function NavigationMenu() {
 
   // Read the saved copy's status from the caches each time the menu opens.
   useEffect(() => {
-    if (!open) return
+    if (!open || !OFFLINE_STUDY_ENABLED) return
     let cancelled = false
     void getOfflineStatus().then((status) => {
       if (!cancelled) setOfflineStatus(status)
@@ -214,34 +214,36 @@ export function NavigationMenu() {
           </div>
         </div>
 
-        <div className="mt-6 pt-6 border-t">
-          <div className="px-4 mb-3">
-            <h3 className="text-sm font-semibold mb-3">Offline | 离线</h3>
-            <Link
-              href="/offline"
-              onClick={handleLinkClick}
-              className={cn(
-                "flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors",
-                offlineActive
-                  ? "bg-accent text-accent-foreground"
-                  : "hover:bg-accent hover:text-accent-foreground"
-              )}
-            >
-              <WifiOff className="h-5 w-5" />
-              <span className="flex-1">Offline study | 离线学习</span>
-              {offlineLabel && (
-                <span
-                  className={cn(
-                    "text-xs whitespace-nowrap",
-                    offlineLabel === "Ready ✓" ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
-                  )}
-                >
-                  {offlineLabel}
-                </span>
-              )}
-            </Link>
+        {OFFLINE_STUDY_ENABLED && (
+          <div className="mt-6 pt-6 border-t">
+            <div className="px-4 mb-3">
+              <h3 className="text-sm font-semibold mb-3">Offline | 离线</h3>
+              <Link
+                href="/offline"
+                onClick={handleLinkClick}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors",
+                  offlineActive
+                    ? "bg-accent text-accent-foreground"
+                    : "hover:bg-accent hover:text-accent-foreground"
+                )}
+              >
+                <WifiOff className="h-5 w-5" />
+                <span className="flex-1">Offline study | 离线学习</span>
+                {offlineLabel && (
+                  <span
+                    className={cn(
+                      "text-xs whitespace-nowrap",
+                      offlineLabel === "Ready ✓" ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                    )}
+                  >
+                    {offlineLabel}
+                  </span>
+                )}
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </SheetContent>
     </Sheet>
   )

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { getOfflineStatus } from "@/lib/offline-study";
+import { OFFLINE_STUDY_ENABLED, getOfflineStatus } from "@/lib/offline-study";
 
 type BuildVersionPayload = {
   version?: string;
@@ -73,7 +73,7 @@ export function PwaUpdateChecker() {
   }, [basePath, bundledVersion]);
 
   useEffect(() => {
-    if (!updateAvailable) return;
+    if (!updateAvailable || !OFFLINE_STUDY_ENABLED) return;
     let cancelled = false;
     void getOfflineStatus().then((status) => {
       if (!cancelled) setSavedOffline(Boolean(status?.active));

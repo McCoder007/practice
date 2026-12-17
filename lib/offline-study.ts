@@ -4,6 +4,14 @@
  * for progress. See docs/offline-study-china-plan.md.
  */
 
+/**
+ * Offline study is turned off for now. While false: no worker is registered, the
+ * menu row and update prompt are hidden, /offline says it is off, and phones that
+ * saved a copy get public/sw.js, which deletes it. To turn it back on, set this to
+ * true and restore the full public/sw.js from git (the version before 2026-12-16).
+ */
+export const OFFLINE_STUDY_ENABLED = false
+
 export const OFFLINE_BASE_PATH = process.env.NODE_ENV === "production" ? "/practice" : ""
 export const SERVICE_WORKER_URL = `${OFFLINE_BASE_PATH}/sw.js`
 export const SERVICE_WORKER_SCOPE = `${OFFLINE_BASE_PATH}/`
@@ -85,6 +93,20 @@ export function registerServiceWorker(): void {
   navigator.serviceWorker.register(SERVICE_WORKER_URL, { scope: SERVICE_WORKER_SCOPE }).catch(() => {
     // No worker means no offline copy; the app still works online.
   })
+}
+
+/**
+ * Offline study is off: ask a worker installed earlier to check for the new
+ * public/sw.js now, which deletes the saved copy and removes itself.
+ */
+export function retireServiceWorker(): void {
+  if (!serviceWorkerSupported()) return
+  navigator.serviceWorker
+    .getRegistration(SERVICE_WORKER_SCOPE)
+    .then((registration) => registration?.update())
+    .catch(() => {
+      // Tried again on the next app open.
+    })
 }
 
 async function activeWorker(timeoutMs: number): Promise<ServiceWorker | null> {
