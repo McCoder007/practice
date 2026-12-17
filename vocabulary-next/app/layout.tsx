@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/contexts/LanguageContext"
 import { PwaUpdateChecker } from "@/components/PwaUpdateChecker"
 import { NailExamActivityTracker } from "@/components/NailExamActivityTracker"
+import { STALE_DEPLOY_RELOAD_SCRIPT } from "@/lib/stale-deploy"
 
 // Import primary font for headings and UI
 const outfit = Outfit({
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* First thing on the page: if app files from an older deploy fail to load, reload once. */}
+        <script id="stale-deploy-reload" dangerouslySetInnerHTML={{ __html: STALE_DEPLOY_RELOAD_SCRIPT }} />
         <link rel="icon" href="/practice/icon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/practice/manifest.json" />
         <meta name="theme-color" content="#ffffff" />
