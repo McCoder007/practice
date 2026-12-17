@@ -26,6 +26,8 @@ const STUDY_ROUTES = [
   "nail-exam-practice",
   "nail-exam-practice/exam-topics",
   "nail-exam-practice/exam-topics/**",
+  "nail-exam-practice/kelly-pang",
+  "nail-exam-practice/kelly-pang/**",
   "nail-exam-practice/question-words",
 ]
 
