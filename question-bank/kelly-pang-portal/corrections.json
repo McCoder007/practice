@@ -1,0 +1,37 @@
+{
+  "note": "Fixes to the captured Kelly Pang text, applied by assemble-kelly-pang-portal.js. manicurist-questions.json stays word-for-word as captured; `from` must still match it, so a re-capture that changes the text stops the build.",
+  "corrections": [
+    {
+      "id": "M26-144",
+      "decidedAt": "2026-12-16",
+      "reason": "The right answer repeated the word paronychia from the question, which gave the answer away.",
+      "choice": 0,
+      "from": "Inflammation around the nail (paronychia)",
+      "to": { "en": "Inflammation around the nail", "zh": "指甲周围发炎" }
+    },
+    {
+      "id": "M26-269",
+      "decidedAt": "2026-12-16",
+      "reason": "The source explanation ended with a clause about no-light labels that belongs to another question.",
+      "field": "explanation",
+      "from": "Viscosity describes resistance to flow; a no-light label alone does not establish that a product is thick or will not flow.",
+      "to": {
+        "en": "Viscosity measures how thick or thin a liquid is, which controls how easily it flows. A thick product, like building gel, flows slowly. A thin one, like base resin, flows fast.",
+        "zh": "黏度（viscosity）是指液体有多稠或多稀，它决定液体流动的难易。稠的产品（如建构凝胶 building gel）流得慢，稀的产品（如打底树脂 resin）流得快。"
+      },
+      "authority": "Milady Standard Nail Technology: viscosity is the measurement of the thickness or thinness of a liquid that affects how the fluid flows."
+    },
+    {
+      "id": "M26-516",
+      "decidedAt": "2026-12-16",
+      "reason": "The source explanation described how resin coats a wrap, not why adhesive is needed before the wrap.",
+      "field": "explanation",
+      "from": "For wraps, suitable resin covers the nail surface and saturates the wrap material as instructed; it is not applied only at the tip seam.",
+      "to": {
+        "en": "Nail adhesive (resin) holds the wrap on. First put a tiny drop on the crack to hold it together. Then lay the fabric over the crack and coat it with more adhesive.",
+        "zh": "指甲胶（nail adhesive，也叫树脂 resin）把包甲固定住。先在裂缝上点一小滴胶，把裂口粘住；再把布（fabric）盖在裂缝上，并涂上更多胶。"
+      },
+      "authority": "Milady Standard Nail Technology, Nail Resin Systems: a crack repair starts with a tiny amount of resin on the break, then fabric over the crack, then more resin."
+    }
+  ]
+}

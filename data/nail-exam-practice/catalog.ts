@@ -2,6 +2,7 @@ import { SOURCE_CHUNK_SIZE, sourceRangeCards } from "../exam-quiz/catalog.ts"
 import type { SourceRangeCard } from "../exam-quiz/catalog.ts"
 import type { LocalizedText, PracticeSourceId } from "../exam-quiz/types.ts"
 import { EXAM_TOPIC_INDEX } from "../nic-domain-practice/index.generated.ts"
+import { KELLY_PANG_INDEX } from "../kelly-pang-portal/index.generated.ts"
 
 export const NAIL_EXAM_PRACTICE_TITLE: LocalizedText = {
   en: "Nail Exam Practice",
@@ -28,7 +29,8 @@ export type NailExamBankId =
   | `milady-nails-${string}`
   | "milady-comprehensive"
   | `exam-topic-${string}`
-export type NailExamPoolId = "official" | "practice" | "kelly" | "milady-review" | "exam-topics"
+  | `kelly-pang-${string}`
+export type NailExamPoolId = "official" | "practice" | "kelly" | "milady-review" | "exam-topics" | "kelly-pang"
 
 export type NailExamRandomOption = {
   id: "quick" | "practice" | "topic-mix" | "full-test" | "half-test"
@@ -509,6 +511,79 @@ export const EXAM_TOPICS_PRACTICE_TEST_BANK: NailExamBank = {
   ],
 }
 
+// ---------------------------------------------------------------------------
+// Kelly Pang Exam: the Kelly Pang Manicurist portal bank, sorted into the same 8 exam
+// topics as Prov Exam Topics and cut into groups of 20.
+
+export const KELLY_PANG_TITLE: LocalizedText = { en: "Kelly Pang Exam", zh: "Kelly Pang 考题" }
+export const KELLY_PANG_HREF = "/nail-exam-practice/kelly-pang"
+export const KELLY_PANG_SOURCE_NAME = KELLY_PANG_INDEX.sourceTitle
+export const KELLY_PANG_QUESTION_COUNT: number = KELLY_PANG_INDEX.totalQuestions
+
+export type KellyPangTopic = {
+  id: string
+  order: number
+  title: LocalizedText
+  /** Same short name as the matching Prov Exam Topic (e.g. "Anatomy"). */
+  shortTitle: LocalizedText
+  examWeightPercent: number
+  questionCount: number
+  groups: readonly { offset: number; count: number }[]
+  href: string
+  bankId: NailExamBankId
+}
+
+export const KELLY_PANG_TOPICS: readonly KellyPangTopic[] = KELLY_PANG_INDEX.topics.map((topic) => {
+  const examTopic = EXAM_TOPICS.find((entry) => entry.id === topic.id)
+  if (!examTopic) throw new Error(`Kelly Pang topic ${topic.id} has no matching exam topic`)
+  return {
+    id: topic.id,
+    order: topic.order,
+    title: topic.title,
+    shortTitle: examTopic.shortTitle,
+    examWeightPercent: examTopic.examWeightPercent,
+    questionCount: topic.questionCount,
+    groups: topic.groups,
+    href: `${KELLY_PANG_HREF}/${topic.id}`,
+    bankId: `kelly-pang-${topic.id}` as NailExamBankId,
+  }
+})
+
+function buildKellyPangBank(topic: KellyPangTopic, index: number): NailExamBank {
+  const groupWord = topic.groups.length === 1 ? "group" : "groups"
+  return {
+    id: topic.bankId,
+    publicName: topic.title,
+    href: topic.href,
+    internalSourceName: `${KELLY_PANG_SOURCE_NAME} — ${topic.title.en}`,
+    pool: "kelly-pang",
+    // Question ids are kp-<topic order>-NNN, e.g. kp-1-001.
+    idPrefix: `kp-${topic.order}-`,
+    approvedCount: topic.questionCount,
+    groupCount: topic.groups.length,
+    groupRanges: topic.groups.map((group) => ({
+      offset: group.offset,
+      start: group.offset + 1,
+      end: group.offset + group.count,
+      count: group.count,
+    })),
+    backHref: KELLY_PANG_HREF,
+    backTitle: KELLY_PANG_TITLE,
+    accent: EXAM_TOPIC_ACCENTS[index % EXAM_TOPIC_ACCENTS.length],
+    summary: {
+      en: `${topic.examWeightPercent}% of the exam · ${topic.groups.length} ${groupWord} · ${topic.questionCount} questions`,
+      zh: `占考试 ${topic.examWeightPercent}% · ${topic.groups.length} 组 · ${topic.questionCount} 道题`,
+    },
+    formats: { multipleChoice: true, studyCards: true },
+    randomOptions:
+      topic.groups.length > 1
+        ? [{ id: "topic-mix", count: 20, title: { en: "Mix all groups", zh: "各组混合练习" } }]
+        : [],
+  }
+}
+
+export const KELLY_PANG_BANKS: readonly NailExamBank[] = KELLY_PANG_TOPICS.map(buildKellyPangBank)
+
 export const MIXED_PRACTICE = {
   title: { en: "Mixed Practice", zh: "混合练习" } satisfies LocalizedText,
   href: "/nail-exam-practice/mixed",
@@ -543,6 +618,7 @@ export function getNailExamBank(bankId: NailExamBankId): NailExamBank {
     NAIL_EXAM_BANKS.find((entry) => entry.id === bankId) ??
     MILADY_REVIEW_BANKS.find((entry) => entry.id === bankId) ??
     EXAM_TOPIC_BANKS.find((entry) => entry.id === bankId) ??
+    KELLY_PANG_BANKS.find((entry) => entry.id === bankId) ??
     (bankId === EXAM_TOPICS_PRACTICE_TEST_BANK.id ? EXAM_TOPICS_PRACTICE_TEST_BANK : undefined)
   if (!bank) throw new Error(`unknown nail exam bank: ${bankId}`)
   return bank

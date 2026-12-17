@@ -150,10 +150,12 @@ type RowContentProps = {
   showChinese: boolean
   /** Chinese on its own line under the English (for long titles). */
   chineseBelow?: boolean
+  /** Small lines under the title, e.g. how often a set was taken. */
+  meta?: ReactNode
   trailing?: ReactNode
 }
 
-function RowContent({ badge, title, showChinese, chineseBelow, trailing }: RowContentProps) {
+function RowContent({ badge, title, showChinese, chineseBelow, meta, trailing }: RowContentProps) {
   return (
     <>
       {badge}
@@ -168,6 +170,11 @@ function RowContent({ badge, title, showChinese, chineseBelow, trailing }: RowCo
             lang="zh-Hans"
           >
             {title.zh}
+          </span>
+        )}
+        {meta && (
+          <span className="mt-0.5 block text-[13px] leading-snug font-normal text-slate-500 tabular-nums dark:text-slate-400">
+            {meta}
           </span>
         )}
       </span>

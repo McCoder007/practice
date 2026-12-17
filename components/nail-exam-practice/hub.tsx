@@ -1,6 +1,6 @@
 "use client"
 
-import { ClipboardCheck, Layers, Shuffle, TriangleAlert } from "lucide-react"
+import { ClipboardCheck, Layers, Shuffle, Sparkles, TriangleAlert } from "lucide-react"
 
 import { NavigationMenu } from "@/components/NavigationMenu"
 import { ExamQuizChineseToggle } from "@/components/ExamQuizChineseToggle"
@@ -18,6 +18,9 @@ import {
   EXAM_TOPICS_HREF,
   EXAM_TOPICS_PRACTICE_TEST_BANK,
   EXAM_TOPICS_TITLE,
+  KELLY_PANG_HREF,
+  KELLY_PANG_QUESTION_COUNT,
+  KELLY_PANG_TITLE,
   MILADY_REVIEW_CHAPTER_COUNT,
   MILADY_REVIEW_HREF,
   MIXED_PRACTICE,
@@ -30,6 +33,7 @@ import type { LocalizedText } from "@/data/exam-quiz/types"
 import { useExamQuizPreferences } from "@/contexts/ExamQuizPreferencesContext"
 
 const SECTIONS = {
+  new: { en: "New questions", zh: "新题" },
   study: { en: "Study", zh: "学习" },
   banks: { en: "Previous question banks", zh: "以往题库" },
 } as const
@@ -80,6 +84,22 @@ export function NailExamPracticeHub() {
       <CleanListPage>
         <CleanListBackLink href="/" title={{ en: "Study Zone", zh: "学习区" }} showChinese={false} />
         <CleanListTitle title={NAIL_EXAM_PRACTICE_TITLE} showChinese={showChinese} />
+
+        <CleanListSection label={SECTIONS.new} showChinese={showChinese}>
+          <CleanListGroup>
+            <CleanListLinkRow
+              href={KELLY_PANG_HREF}
+              badge={
+                <CleanListBadge className="bg-pink-600 text-white">
+                  <Sparkles />
+                </CleanListBadge>
+              }
+              title={KELLY_PANG_TITLE}
+              showChinese={showChinese}
+              trailing={KELLY_PANG_QUESTION_COUNT}
+            />
+          </CleanListGroup>
+        </CleanListSection>
 
         <CleanListSection label={SECTIONS.study} showChinese={showChinese}>
           <CleanListGroup>
