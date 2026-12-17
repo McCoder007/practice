@@ -2,6 +2,8 @@
 
 ## Status
 
+**Turned off on 2026-12-16.** It isn't needed any more. `OFFLINE_STUDY_ENABLED` in `lib/offline-study.ts` is `false`, so no worker is registered, the menu row and the "Update your offline copy" prompt are hidden, and `/offline` only says it is off. `public/sw.js` is now a short worker that, on phones that saved a copy, deletes it (the `study-` caches and the `study-offline` database), reloads open pages from the internet and removes itself. To turn Offline study back on, set the flag to `true` and restore the full `public/sw.js` from the commit before that change. The file list (`offline-manifest.json`) is still built on each deploy.
+
 The offline shell is built: the file list (`question-bank/scripts/build-offline-manifest.js`), the service worker (`public/sw.js`) and the `/offline` page with its menu row. The audio library is generated. "Part 2" (insights logging) is built. Still to do: the phone checklist below.
 
 Updated 2026-10-25 with a second reviewer's refinements: a broader file list, resumable saves and safe updates, reuse of the existing audio player, exact audio inputs, and checking the actual cache.

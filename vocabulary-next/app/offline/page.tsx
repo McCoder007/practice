@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button"
 import {
   fetchLatestManifest,
+  OFFLINE_STUDY_ENABLED,
   getOfflineStatus,
   isIosSafariTab,
   isStoragePersisted,
@@ -66,7 +67,37 @@ function savedDate(savedAt: number): string {
   return new Date(savedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
 }
 
-export default function OfflineStudyPage() {
+export default function OfflineRoute() {
+  return OFFLINE_STUDY_ENABLED ? <OfflineStudyPage /> : <OfflineStudyTurnedOff />
+}
+
+/** Shown while Offline study is off, for anyone who still has the page bookmarked. */
+function OfflineStudyTurnedOff() {
+  return (
+    <>
+      <NavigationMenu />
+      <CleanListPage>
+        <CleanListBackLink href="/" title={{ en: "Study Zone", zh: "学习区" }} showChinese />
+        <CleanListTitle
+          title={{ en: "Offline study", zh: "离线学习" }}
+          showChinese
+          badge={
+            <CleanListBadge className="bg-sky-700 text-white">
+              <WifiOff />
+            </CleanListBadge>
+          }
+        />
+        <Bi
+          en="Offline study is turned off. The Study section works with internet."
+          zh="离线学习已关闭。学习部分需要网络才能使用。"
+          className="px-1 text-base text-slate-800 dark:text-slate-100"
+        />
+      </CleanListPage>
+    </>
+  )
+}
+
+function OfflineStudyPage() {
   const [loaded, setLoaded] = useState(false)
   const [status, setStatus] = useState<OfflineStatus | null>(null)
   const [latest, setLatest] = useState<OfflineManifest | null>(null)

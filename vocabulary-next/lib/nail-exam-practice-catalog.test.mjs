@@ -213,6 +213,14 @@ test("Kelly Pang Exam splits every question into its exam topic, in groups of 20
   }
   assert.equal(seen.size, KELLY_PANG_QUESTION_COUNT)
 
+  // The usage page labels Kelly Pang quizzes so they aren't confused with Prov Exam Topics.
+  const { bankReportName, withReportPrefix, EXAM_TOPIC_BANKS } = await import("../data/nail-exam-practice/catalog.ts")
+  const tools = KELLY_PANG_BANKS.find((bank) => bank.id === "kelly-pang-tools")
+  assert.equal(bankReportName(tools), "Kelly Pang · Tools and Equipment")
+  assert.equal(withReportPrefix(tools, "Tools and Equipment Q1–20"), "Kelly Pang · Tools and Equipment Q1–20")
+  assert.equal(bankReportName(EXAM_TOPIC_BANKS[0]), EXAM_TOPIC_BANKS[0].publicName.en)
+  assert.equal(withReportPrefix(EXAM_TOPIC_BANKS[0], "Mix all groups"), "Mix all groups")
+
   // corrections.json fixes ship in place of the captured text.
   const bySource = new Map(release.questions.map((question) => [question.sourceId, question]))
   assert.equal(bySource.get("M26-144").choices[0].en, "Inflammation around the nail")
