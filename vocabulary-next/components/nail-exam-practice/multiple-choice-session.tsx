@@ -549,7 +549,11 @@ export function NailExamMultipleChoiceSession({
             <span className="shrink-0 text-xs text-white/80">
               {currentIndex + 1}/{total}
             </span>
-            <Progress value={progress} className="h-1.5 flex-1 bg-white/15" />
+            <Progress
+              value={progress}
+              className="h-2 flex-1 bg-white/25 dark:bg-white/25"
+              indicatorClassName="bg-white dark:bg-white"
+            />
           </div>
           <div className="col-start-3 row-span-2 row-start-1 flex justify-end">{chineseToggle}</div>
         </header>
