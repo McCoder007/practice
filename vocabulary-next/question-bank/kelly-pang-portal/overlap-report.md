@@ -40,7 +40,7 @@ Compared all 566 Kelly Pang questions against the 2,210 approved questions in Na
 
 ## Items to check
 
-- **M26-124** (conflict): How long does a toenail usually take to replace itself completely? → About 12–18 months. Ours `milady-review-nails-04-025`: How long does it take for a toenail to be fully replaced? → 9 to 12 months.
+- **M26-124** (conflict): How long does a toenail usually take to replace itself completely? → About 12–18 months. Ours `milady-review-nails-04-025`: How long does it take for a toenail to be fully replaced? → 9 to 12 months. **Resolved 2026-12-16:** the user chose 12–18 months; Milady Review nails-04-025 now keys "12 to 18 months" (was "9 to 12 months", the book's answer), and Prov topic nic-2a-18's explanation says the same.
 - **M26-275** (related): Is a nail-care solution with a pH of 5 acidic, neutral, or alkaline? → Acidic. Ours `milady-review-foundations-06-025`: If your client requests that you use a solution that is neutral to his skin, which of the following pHs should you be using? → A pH of 5.
 - **M26-040** (related): Which documents or regulations govern chemical waste disposal? → Waste regulations, label, and SDS. Ours `milady-review-foundations-06-034`: _____ for the disposal of many of the chemicals used in salons or spas. → Most states and counties do not have regulations in place.
 
