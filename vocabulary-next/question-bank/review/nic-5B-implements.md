@@ -21,7 +21,7 @@ B. gently scrape cuticle tissue off the nail plate. / 轻轻刮掉甲面上的�
 C. shorten the free edge quickly. / 快速剪短指甲前缘（free edge）  
 D. lift implements out of disinfectant. / 把工具从消毒液里夹出来  
 *Why:* A stainless-steel metal pusher is designed to gently scrape cuticle tissue from the nail plate. Used roughly, it can groove the plate, damage the matrix, or make tiny skin openings that let microbes in.  
-*为什么:* 不锈钢钢推用来轻轻刮掉甲面上的死皮组织。用力过猛会在甲面刮出沟槽、伤到甲母（matrix），或在皮肤上造成细小伤口，让微生物进入。  
+*为什么:* 不锈钢钢推用来轻轻刮掉甲面上的死皮组织。用力过猛会在甲面刮出沟槽、伤到甲母质（matrix），或在皮肤上造成细小伤口，让微生物进入。  
 *Lock this (picture):* Hold it like a pencil, tipped low at 20 to 30 degrees: scrape, never dig.  
 *记重点:* 像握铅笔一样握住，压低到 20–30 度：是刮，不是挖。  
 *Source:* Milady Standard Nail Technology p.142 (PDF 166)

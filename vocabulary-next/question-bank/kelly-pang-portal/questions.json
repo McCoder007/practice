@@ -2733,7 +2733,7 @@
         {
           "id": "b",
           "en": "Creating a nail germ by themselves",
-          "zh": "自己长出甲母"
+          "zh": "自己长出甲母质"
         },
         {
           "id": "c",
@@ -4296,7 +4296,7 @@
         {
           "id": "c",
           "en": "Nail matrix",
-          "zh": "甲母（nail matrix）"
+          "zh": "甲母质（nail matrix）"
         },
         {
           "id": "d",
@@ -4307,11 +4307,11 @@
       "correctChoice": "c",
       "explanation": {
         "en": "The nail matrix contains dividing cells that produce new nail plate from the base.",
-        "zh": "甲母（nail matrix）含有不断分裂的细胞，从根部生出新的甲板。"
+        "zh": "甲母质（nail matrix）含有不断分裂的细胞，从根部生出新的甲板。"
       },
       "lockPoint": {
         "en": "The matrix is the nail's factory. It makes new nail at the base.",
-        "zh": "甲母就像指甲的工厂，在根部制造新指甲。"
+        "zh": "甲母质就像指甲的工厂，在根部制造新指甲。"
       },
       "status": "approved"
     },
@@ -4471,7 +4471,7 @@
       "correctChoice": "d",
       "explanation": {
         "en": "The nail root lies beneath the proximal skin fold and connects with the growth area that forms new nail plate.",
-        "zh": "甲根位于近端甲褶（proximal nail fold）下面，连着生成新甲板的生长区域。"
+        "zh": "甲根位于近端甲襞（proximal nail fold）下面，连着生成新甲板的生长区域。"
       },
       "lockPoint": {
         "en": "Like a plant root, the nail root is hidden under the skin at the base.",
@@ -4553,7 +4553,7 @@
       "correctChoice": "b",
       "explanation": {
         "en": "Living skin at the proximal nail fold that helps protect the developing nail.",
-        "zh": "甲上皮是近端甲褶（proximal nail fold）处的活皮肤，帮助保护正在生长的指甲。"
+        "zh": "甲上皮是近端甲襞（proximal nail fold）处的活皮肤，帮助保护正在生长的指甲。"
       },
       "lockPoint": {
         "en": "The eponychium is alive, so do not cut it. The cuticle is dead and can be removed.",
@@ -4588,7 +4588,7 @@
         {
           "id": "d",
           "en": "The nail matrix beneath the skin",
-          "zh": "皮肤下面的甲母（nail matrix）"
+          "zh": "皮肤下面的甲母质（nail matrix）"
         }
       ],
       "correctChoice": "b",
@@ -4635,7 +4635,7 @@
       "correctChoice": "a",
       "explanation": {
         "en": "Cutting the eponychium or living nail folds breaks the protective barrier, causes bleeding, and increases infection risk.",
-        "zh": "剪掉甲上皮（eponychium）或活的甲褶（nail folds）会破坏保护屏障，造成出血，并增加感染（infection）的风险。"
+        "zh": "剪掉甲上皮（eponychium）或活的甲襞（nail folds）会破坏保护屏障，造成出血，并增加感染（infection）的风险。"
       },
       "lockPoint": {
         "en": "Living skin is a wall against germs. Cut it, and germs get in.",
@@ -4690,7 +4690,7 @@
       "topicId": "anatomy-physiology",
       "question": {
         "en": "What are the lateral nail folds?",
-        "zh": "什么是侧甲褶（lateral nail folds）？"
+        "zh": "什么是侧甲襞（lateral nail folds）？"
       },
       "choices": [
         {
@@ -4706,7 +4706,7 @@
         {
           "id": "c",
           "en": "The deep nail-matrix area",
-          "zh": "甲母深处的区域"
+          "zh": "甲母质深处的区域"
         },
         {
           "id": "d",
@@ -4717,7 +4717,7 @@
       "correctChoice": "b",
       "explanation": {
         "en": "The lateral nail folds run along both sides of the nail plate, protecting tissue and guiding nail growth.",
-        "zh": "侧甲褶沿着甲板两侧延伸，保护组织并引导指甲生长。"
+        "zh": "侧甲襞沿着甲板两侧延伸，保护组织并引导指甲生长。"
       },
       "lockPoint": {
         "en": "Lateral means side. These skin folds are on the two sides of the nail.",
@@ -4731,7 +4731,7 @@
       "topicId": "anatomy-physiology",
       "question": {
         "en": "Where is the proximal nail fold located?",
-        "zh": "近端甲褶（proximal nail fold）在哪里？"
+        "zh": "近端甲襞（proximal nail fold）在哪里？"
       },
       "choices": [
         {
@@ -4758,7 +4758,7 @@
       "correctChoice": "d",
       "explanation": {
         "en": "The proximal nail fold covers the nail plate's base and shields the area where the nail is forming.",
-        "zh": "近端甲褶盖住甲板的根部，保护指甲正在形成的区域。"
+        "zh": "近端甲襞盖住甲板的根部，保护指甲正在形成的区域。"
       },
       "lockPoint": {
         "en": "Proximal means close to the body, so this fold is at the nail base.",
@@ -4819,7 +4819,7 @@
         {
           "id": "a",
           "en": "Right in the middle of the nail matrix",
-          "zh": "正好在甲母的正中间"
+          "zh": "正好在甲母质的正中间"
         },
         {
           "id": "b",
@@ -4860,7 +4860,7 @@
         {
           "id": "a",
           "en": "A fold covering the matrix and nail root",
-          "zh": "盖住甲母和甲根的一层皮肤褶"
+          "zh": "盖住甲母质和甲根的一层皮肤褶"
         },
         {
           "id": "b",
@@ -4881,11 +4881,11 @@
       "correctChoice": "a",
       "explanation": {
         "en": "The nail mantle is tissue covering the nail root and part of the matrix, protecting the nail-forming area.",
-        "zh": "甲幔是盖住甲根（nail root）和部分甲母（matrix）的组织，保护指甲生成的区域。"
+        "zh": "甲幔是盖住甲根（nail root）和部分甲母质（matrix）的组织，保护指甲生成的区域。"
       },
       "lockPoint": {
         "en": "A mantle is like a coat. It covers the root and matrix at the nail base.",
-        "zh": "mantle 像一件外套，盖住指甲根部的甲根和甲母。"
+        "zh": "mantle 像一件外套，盖住指甲根部的甲根和甲母质。"
       },
       "status": "approved"
     },
@@ -5239,7 +5239,7 @@
         {
           "id": "c",
           "en": "Nail matrix and nail bed",
-          "zh": "甲母和甲床"
+          "zh": "甲母质和甲床"
         },
         {
           "id": "d",
@@ -5352,7 +5352,7 @@
         {
           "id": "a",
           "en": "Nail matrix and nail root",
-          "zh": "甲母和甲根"
+          "zh": "甲母质和甲根"
         },
         {
           "id": "b",
@@ -5772,7 +5772,7 @@
         {
           "id": "c",
           "en": "Inflammation of a nail fold",
-          "zh": "甲褶发炎"
+          "zh": "甲襞发炎"
         },
         {
           "id": "d",
@@ -5906,11 +5906,11 @@
       "correctChoice": "a",
       "explanation": {
         "en": "Paronychia is inflammation or infection of the skin folds around the nail. Onychia is inflammation involving the nail matrix. Nail technicians must not diagnose or treat these conditions.",
-        "zh": "甲沟炎是指甲周围皮肤褶的发炎或感染。甲炎（onychia）是累及甲母（nail matrix）的发炎。美甲师不能诊断或治疗这些病症。"
+        "zh": "甲沟炎是指甲周围皮肤褶的发炎或感染。甲炎（onychia）是累及甲母质（nail matrix）的发炎。美甲师不能诊断或治疗这些病症。"
       },
       "lockPoint": {
         "en": "Paronychia is red, swollen skin around the nail. Onychia is inflammation in the matrix.",
-        "zh": "甲沟炎是指甲周围的皮肤红肿；甲炎是里面的甲母发炎。"
+        "zh": "甲沟炎是指甲周围的皮肤红肿；甲炎是里面的甲母质发炎。"
       },
       "status": "approved"
     },
@@ -6018,7 +6018,7 @@
         {
           "id": "c",
           "en": "Inflammation around the nail folds",
-          "zh": "甲褶周围发炎"
+          "zh": "甲襞周围发炎"
         },
         {
           "id": "d",
@@ -6828,7 +6828,7 @@
         {
           "id": "a",
           "en": "Nail matrix",
-          "zh": "甲母（nail matrix）"
+          "zh": "甲母质（nail matrix）"
         },
         {
           "id": "b",
@@ -6853,7 +6853,7 @@
       },
       "lockPoint": {
         "en": "Onychia is inside, at the matrix. Paronychia is around the nail, in the skin folds.",
-        "zh": "甲炎在里面的甲母；甲沟炎在指甲周围的皮肤褶。"
+        "zh": "甲炎在里面的甲母质；甲沟炎在指甲周围的皮肤褶。"
       },
       "status": "approved"
     },
@@ -16719,7 +16719,7 @@
         {
           "id": "c",
           "en": "Creates a new nail matrix",
-          "zh": "生成新的甲母（nail matrix）"
+          "zh": "生成新的甲母质（nail matrix）"
         },
         {
           "id": "d",
@@ -19102,7 +19102,7 @@
         {
           "id": "d",
           "en": "Replace the entire nail matrix",
-          "zh": "取代整个甲母（nail matrix）"
+          "zh": "取代整个甲母质（nail matrix）"
         }
       ],
       "correctChoice": "c",
@@ -19538,7 +19538,7 @@
         {
           "id": "a",
           "en": "The matrix area beneath the skin",
-          "zh": "皮肤下面的甲母（matrix）区"
+          "zh": "皮肤下面的甲母质（matrix）区"
         },
         {
           "id": "b",
@@ -20947,7 +20947,7 @@
         {
           "id": "d",
           "en": "The nail matrix becomes exposed",
-          "zh": "甲母（nail matrix）露出来"
+          "zh": "甲母质（nail matrix）露出来"
         }
       ],
       "correctChoice": "b",
@@ -21352,7 +21352,7 @@
         {
           "id": "c",
           "en": "Peel away the nail matrix",
-          "zh": "撕掉甲母（nail matrix）"
+          "zh": "撕掉甲母质（nail matrix）"
         },
         {
           "id": "d",
@@ -21839,7 +21839,7 @@
         {
           "id": "b",
           "en": "Removing the nail matrix",
-          "zh": "去除甲母（nail matrix）"
+          "zh": "去除甲母质（nail matrix）"
         },
         {
           "id": "c",

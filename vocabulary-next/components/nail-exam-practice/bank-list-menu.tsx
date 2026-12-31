@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 
-import { Check, ClipboardCheck, Shuffle, Trash2 } from "lucide-react"
+import { ClipboardCheck, Shuffle, Trash2 } from "lucide-react"
 
 import {
   CleanListBackLink,
@@ -13,6 +13,7 @@ import {
   CleanListSection,
   CleanListTitle,
 } from "@/components/nail-exam-practice/clean-list"
+import { GroupStats, LastScore } from "@/components/nail-exam-practice/group-history"
 import type { LocalizedText } from "@/data/exam-quiz/types"
 import {
   groupLabel,
@@ -22,10 +23,8 @@ import {
   type StudyFormatId,
 } from "@/data/nail-exam-practice/catalog"
 import {
-  lastTakenLabel,
   nailExamGroupHistoryId,
   type NailExamGroupHistory,
-  type NailExamGroupHistoryEntry,
 } from "@/lib/nail-exam-practice-history"
 import { cn } from "@/lib/utils"
 
@@ -39,28 +38,6 @@ const SECTIONS = {
   sets: { en: "Practice sets", zh: "练习" },
   tests: { en: "Choose a test", zh: "选择测试" },
 } as const
-
-/** "3 times · 2 days ago · best 18/20", plus the same in Chinese when ZH is on. */
-function GroupStats({ entry, showChinese }: { entry: NailExamGroupHistoryEntry; showChinese: boolean }) {
-  const when = entry.lastAt ? lastTakenLabel(entry.lastAt) : null
-  const best = entry.attempts > 1 && entry.bestScore > entry.lastScore ? `${entry.bestScore}/${entry.total}` : null
-  const en = [
-    entry.attempts === 1 ? "1 time" : `${entry.attempts} times`,
-    when?.en,
-    best && `best ${best}`,
-  ]
-  const zh = [`做过 ${entry.attempts} 次`, when?.zh, best && `最高 ${best}`]
-  return (
-    <>
-      <span className="block">{en.filter(Boolean).join(" · ")}</span>
-      {showChinese && (
-        <span className="block" lang="zh-Hans">
-          {zh.filter(Boolean).join(" · ")}
-        </span>
-      )}
-    </>
-  )
-}
 
 export type BankListHeader = {
   title: LocalizedText
@@ -180,7 +157,6 @@ export function NailExamBankListMenu({
                 format === "multiple-choice"
                   ? groupHistory[nailExamGroupHistoryId(bank.id, range.start, range.end)]
                   : undefined
-              const perfectLast = entry !== undefined && entry.lastScore === entry.total
               return (
                 <CleanListButtonRow
                   key={range.offset}
@@ -202,23 +178,7 @@ export function NailExamBankListMenu({
                   meta={entry ? <GroupStats entry={entry} showChinese={showChinese} /> : undefined}
                   trailing={
                     entry ? (
-                      <span
-                        className={cn(
-                          "flex items-center gap-1 tabular-nums",
-                          perfectLast ? "text-emerald-700 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400",
-                        )}
-                        aria-label={`Last score ${entry.lastScore} out of ${entry.total}`}
-                      >
-                        {perfectLast ? <Check className="size-4" strokeWidth={3} aria-hidden /> : "Last"}
-                        <span
-                          className={cn(
-                            "text-[15px] font-semibold",
-                            perfectLast ? "" : "text-slate-900 dark:text-white",
-                          )}
-                        >
-                          {entry.lastScore}/{entry.total}
-                        </span>
-                      </span>
+                      <LastScore entry={entry} />
                     ) : (
                       range.count
                     )

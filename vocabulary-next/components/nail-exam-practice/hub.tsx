@@ -1,6 +1,6 @@
 "use client"
 
-import { ClipboardCheck, Layers, Shuffle, Sparkles, TriangleAlert } from "lucide-react"
+import { Bone, ClipboardCheck, Layers, Shuffle, Sparkles, TriangleAlert } from "lucide-react"
 
 import { NavigationMenu } from "@/components/NavigationMenu"
 import { ExamQuizChineseToggle } from "@/components/ExamQuizChineseToggle"
@@ -28,6 +28,7 @@ import {
   NAIL_EXAM_PRACTICE_TITLE,
   type NailExamBankId,
 } from "@/data/nail-exam-practice/catalog"
+import { ANATOMY_HREF, ANATOMY_TERMS, ANATOMY_TITLE } from "@/data/nail-anatomy/pictures"
 import { QUESTION_WORDS_HREF, QUESTION_WORDS_TITLE } from "@/data/nail-exam-practice/question-words"
 import type { LocalizedText } from "@/data/exam-quiz/types"
 import { useExamQuizPreferences } from "@/contexts/ExamQuizPreferencesContext"
@@ -103,6 +104,17 @@ export function NailExamPracticeHub() {
 
         <CleanListSection label={SECTIONS.study} showChinese={showChinese}>
           <CleanListGroup>
+            <CleanListLinkRow
+              href={ANATOMY_HREF}
+              badge={
+                <CleanListBadge className="bg-blue-700 text-white">
+                  <Bone />
+                </CleanListBadge>
+              }
+              title={ANATOMY_TITLE}
+              showChinese={showChinese}
+              trailing={ANATOMY_TERMS.length}
+            />
             <CleanListLinkRow
               href={EXAM_TOPICS_HREF}
               badge={

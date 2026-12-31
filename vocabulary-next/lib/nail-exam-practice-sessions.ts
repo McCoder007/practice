@@ -54,6 +54,31 @@ export const PRACTICE_SESSION_KIND_LABELS: Record<PracticeSessionKind, string> =
   "look-alike": "Look-alike drill",
 }
 
+/**
+ * Anatomy Pictures is saved with the kinds above (the database rules only know
+ * those), so its visits are told apart by where they came from.
+ */
+export const ANATOMY_MODES = ["learn", "name", "find", "kelly"] as const
+export type AnatomyMode = (typeof ANATOMY_MODES)[number]
+
+export function anatomySourceId(mode: AnatomyMode): string {
+  return `anatomy-${mode}`
+}
+
+const ANATOMY_SOURCE_IDS: ReadonlySet<string> = new Set(ANATOMY_MODES.map(anatomySourceId))
+
+/** What the insights page calls a visit. */
+export type PracticeSessionType = PracticeSessionKind | "anatomy"
+
+export const PRACTICE_SESSION_TYPE_LABELS: Record<PracticeSessionType, string> = {
+  ...PRACTICE_SESSION_KIND_LABELS,
+  anatomy: "Anatomy Pictures",
+}
+
+export function practiceSessionType(session: { kind: PracticeSessionKind; sourceId: string }): PracticeSessionType {
+  return ANATOMY_SOURCE_IDS.has(session.sourceId) ? "anatomy" : session.kind
+}
+
 /** Cuts by whole characters, so an emoji is never split in half (a broken string fails the save). */
 export function clip(text: string, max: number): string {
   if (text.length <= max) return text
