@@ -27,6 +27,7 @@ import {
   classifyExamReelGesture,
   summarizeSession,
 } from "@/lib/exam-quiz-reel"
+import { GroupHistorySummary } from "@/components/nail-exam-practice/group-history"
 import type { NailExamGroupHistoryEntry } from "@/lib/nail-exam-practice-history"
 import type { MissedQuestion } from "@/lib/nail-exam-usage"
 import {
@@ -447,20 +448,7 @@ export function NailExamMultipleChoiceSession({
             )}
 
             {completionHistory && (
-              <div className="rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-center text-sm font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-200">
-                <p>
-                  Group history: {completionHistory.attempts}{" "}
-                  {completionHistory.attempts === 1 ? "attempt" : "attempts"} · {completionHistory.perfect}{" "}
-                  perfect {completionHistory.perfect === 1 ? "score" : "scores"} · Highest score:{" "}
-                  {completionHistory.bestScore}/{completionHistory.total}
-                </p>
-                {showChinese && (
-                  <p lang="zh-Hans">
-                    本组记录：尝试 {completionHistory.attempts} 次 · 满分 {completionHistory.perfect} 次 · 最高分：
-                    {completionHistory.bestScore}/{completionHistory.total}
-                  </p>
-                )}
-              </div>
+              <GroupHistorySummary entry={completionHistory} showChinese={showChinese} />
             )}
 
             {summary.missed.length > 0 && (

@@ -38,7 +38,7 @@ type Phase =
   | { kind: "question"; prompts: LookAlikePrompt<TopicLookAlikeGroup>[]; at: number; picked: number | null; missed: LookAlikePrompt<TopicLookAlikeGroup>[] }
   | { kind: "done"; total: number; missed: LookAlikePrompt<TopicLookAlikeGroup>[] }
 
-function speak(text: string) {
+export function speak(text: string) {
   try {
     playText(text)
   } catch {

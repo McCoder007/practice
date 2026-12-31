@@ -2,15 +2,19 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import {
+  ANATOMY_MODES,
   ActiveTimer,
   PRACTICE_IDLE_MS,
   PRACTICE_SESSION_LIMITS,
+  PRACTICE_SESSION_TYPE_LABELS,
   PracticeSessionLog,
+  anatomySourceId,
   clip,
   countWords,
   createPracticeSession,
   formatMinutes,
   parsePracticeSession,
+  practiceSessionType,
   summarizePracticeSources,
   toStoredPracticeSession,
 } from "./nail-exam-practice-sessions.ts"
@@ -154,4 +158,14 @@ test("cutting text never splits an emoji", () => {
   assert.equal(clip("ab😀cd", 3), "ab")
   assert.equal(clip("ab😀cd", 4), "ab😀")
   assert.equal(clip("short", 10), "short")
+})
+
+test("Anatomy Pictures visits get their own label, and other practice keeps its own", () => {
+  for (const mode of ANATOMY_MODES) {
+    const kind = mode === "learn" ? "study-cards" : "look-alike"
+    const type = practiceSessionType({ kind, sourceId: anatomySourceId(mode) })
+    assert.equal(PRACTICE_SESSION_TYPE_LABELS[type], "Anatomy Pictures")
+  }
+  assert.equal(practiceSessionType({ kind: "look-alike", sourceId: "look-alike-words" }), "look-alike")
+  assert.equal(practiceSessionType({ kind: "word-reel", sourceId: "anatomy-physiology" }), "word-reel")
 })

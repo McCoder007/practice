@@ -997,7 +997,7 @@
       "question": "细菌通常怎样繁殖？",
       "choices": [
         "像酵母菌那样出芽",
-        "自己长出甲母",
+        "自己长出甲母质",
         "二分裂（binary fission）",
         "在灯下固化"
       ],
@@ -1569,13 +1569,13 @@
       "choices": [
         "甲床（nail bed）",
         "游离缘（free edge）",
-        "甲母（nail matrix）",
+        "甲母质（nail matrix）",
         "甲下皮（hyponychium）"
       ],
-      "explanation": "甲母（nail matrix）含有不断分裂的细胞，从根部生出新的甲板。",
+      "explanation": "甲母质（nail matrix）含有不断分裂的细胞，从根部生出新的甲板。",
       "lockPoint": {
         "en": "The matrix is the nail's factory. It makes new nail at the base.",
-        "zh": "甲母就像指甲的工厂，在根部制造新指甲。"
+        "zh": "甲母质就像指甲的工厂，在根部制造新指甲。"
       }
     },
     {
@@ -1632,7 +1632,7 @@
         "指尖下面的组织",
         "藏在根部皮肤下的指甲"
       ],
-      "explanation": "甲根位于近端甲褶（proximal nail fold）下面，连着生成新甲板的生长区域。",
+      "explanation": "甲根位于近端甲襞（proximal nail fold）下面，连着生成新甲板的生长区域。",
       "lockPoint": {
         "en": "Like a plant root, the nail root is hidden under the skin at the base.",
         "zh": "像植物的根一样，甲根藏在指甲根部的皮肤下面。"
@@ -1662,7 +1662,7 @@
         "游离缘下面的组织",
         "指甲根部的指甲油"
       ],
-      "explanation": "甲上皮是近端甲褶（proximal nail fold）处的活皮肤，帮助保护正在生长的指甲。",
+      "explanation": "甲上皮是近端甲襞（proximal nail fold）处的活皮肤，帮助保护正在生长的指甲。",
       "lockPoint": {
         "en": "The eponychium is alive, so do not cut it. The cuticle is dead and can be removed.",
         "zh": "甲上皮是活的，不能剪；甲小皮是死的，可以去除。"
@@ -1675,7 +1675,7 @@
         "甲根处的活皮肤",
         "粘在甲板上的死组织",
         "含有很多血管的组织",
-        "皮肤下面的甲母（nail matrix）"
+        "皮肤下面的甲母质（nail matrix）"
       ],
       "explanation": "甲小皮是粘在甲板上的死组织；要和甲上皮（eponychium）区分开，甲上皮是活皮肤。",
       "lockPoint": {
@@ -1692,7 +1692,7 @@
         "会让指甲油干得更快",
         "会让颜色更持久"
       ],
-      "explanation": "剪掉甲上皮（eponychium）或活的甲褶（nail folds）会破坏保护屏障，造成出血，并增加感染（infection）的风险。",
+      "explanation": "剪掉甲上皮（eponychium）或活的甲襞（nail folds）会破坏保护屏障，造成出血，并增加感染（infection）的风险。",
       "lockPoint": {
         "en": "Living skin is a wall against germs. Cut it, and germs get in.",
         "zh": "活皮肤是挡细菌的墙，剪破了细菌就会进去。"
@@ -1715,14 +1715,14 @@
     },
     {
       "id": "M26-115",
-      "question": "什么是侧甲褶（lateral nail folds）？",
+      "question": "什么是侧甲襞（lateral nail folds）？",
       "choices": [
         "游离缘下面的组织",
         "甲板两侧的皮肤褶",
-        "甲母深处的区域",
+        "甲母质深处的区域",
         "甲板的角蛋白层"
       ],
-      "explanation": "侧甲褶沿着甲板两侧延伸，保护组织并引导指甲生长。",
+      "explanation": "侧甲襞沿着甲板两侧延伸，保护组织并引导指甲生长。",
       "lockPoint": {
         "en": "Lateral means side. These skin folds are on the two sides of the nail.",
         "zh": "lateral 就是“侧面”，这些皮肤褶在指甲的两边。"
@@ -1730,14 +1730,14 @@
     },
     {
       "id": "M26-116",
-      "question": "近端甲褶（proximal nail fold）在哪里？",
+      "question": "近端甲襞（proximal nail fold）在哪里？",
       "choices": [
         "在游离缘",
         "在指骨里面",
         "在远端甲床上",
         "在甲板根部"
       ],
-      "explanation": "近端甲褶盖住甲板的根部，保护指甲正在形成的区域。",
+      "explanation": "近端甲襞盖住甲板的根部，保护指甲正在形成的区域。",
       "lockPoint": {
         "en": "Proximal means close to the body, so this fold is at the nail base.",
         "zh": "proximal 是“靠近身体”的意思，所以这个皮肤褶在指甲根部。"
@@ -1762,7 +1762,7 @@
       "id": "M26-118",
       "question": "甲皮带（onychodermal band）通常在哪里？",
       "choices": [
-        "正好在甲母的正中间",
+        "正好在甲母质的正中间",
         "在腕关节",
         "靠近指甲远端的一条细带",
         "在真皮（dermis）里面"
@@ -1777,15 +1777,15 @@
       "id": "M26-119",
       "question": "甲幔（nail mantle）盖住什么？",
       "choices": [
-        "盖住甲母和甲根的一层皮肤褶",
+        "盖住甲母质和甲根的一层皮肤褶",
         "游离缘",
         "一根指骨",
         "脚跟的皮肤"
       ],
-      "explanation": "甲幔是盖住甲根（nail root）和部分甲母（matrix）的组织，保护指甲生成的区域。",
+      "explanation": "甲幔是盖住甲根（nail root）和部分甲母质（matrix）的组织，保护指甲生成的区域。",
       "lockPoint": {
         "en": "A mantle is like a coat. It covers the root and matrix at the nail base.",
-        "zh": "mantle 像一件外套，盖住指甲根部的甲根和甲母。"
+        "zh": "mantle 像一件外套，盖住指甲根部的甲根和甲母质。"
       }
     },
     {
@@ -1915,7 +1915,7 @@
       "choices": [
         "乳头层（papillary layer）和网状层（reticular layer）",
         "基底层和角质层",
-        "甲母和甲床",
+        "甲母质和甲床",
         "骨层和肌肉层"
       ],
       "explanation": "真皮由较浅的乳头层（papillary layer）和较深的网状层（reticular layer）组成，含有很多结缔组织（connective tissue）结构。",
@@ -1958,7 +1958,7 @@
       "id": "M26-131",
       "question": "什么是皮下组织（subcutaneous tissue）？",
       "choices": [
-        "甲母和甲根",
+        "甲母质和甲根",
         "真皮下面的脂肪和结缔组织",
         "只有一层角蛋白",
         "一层指甲油和护理油"
@@ -2110,7 +2110,7 @@
       "choices": [
         "脚部皮肤的真菌感染",
         "身体的癣",
-        "甲褶发炎",
+        "甲襞发炎",
         "嵌甲"
       ],
       "explanation": "这种身体皮肤的真菌感染常出现环形的皮损；美甲师不能自己诊断或治疗。",
@@ -2158,10 +2158,10 @@
         "指甲分层裂开",
         "勺状指甲"
       ],
-      "explanation": "甲沟炎是指甲周围皮肤褶的发炎或感染。甲炎（onychia）是累及甲母（nail matrix）的发炎。美甲师不能诊断或治疗这些病症。",
+      "explanation": "甲沟炎是指甲周围皮肤褶的发炎或感染。甲炎（onychia）是累及甲母质（nail matrix）的发炎。美甲师不能诊断或治疗这些病症。",
       "lockPoint": {
         "en": "Paronychia is red, swollen skin around the nail. Onychia is inflammation in the matrix.",
-        "zh": "甲沟炎是指甲周围的皮肤红肿；甲炎是里面的甲母发炎。"
+        "zh": "甲沟炎是指甲周围的皮肤红肿；甲炎是里面的甲母质发炎。"
       },
       "flag": "Resolved 2026-12-16 in corrections.json."
     },
@@ -2201,7 +2201,7 @@
       "choices": [
         "指甲上勺状的凹陷",
         "生长中断造成的横沟",
-        "甲褶周围发炎",
+        "甲襞周围发炎",
         "指甲上的白点或白色区域"
       ],
       "explanation": "这是指甲上的白点或白色变色区域；原因有好几种，常见的是轻微外伤。",
@@ -2499,7 +2499,7 @@
       "id": "M26-167",
       "question": "甲炎（onychia）影响哪个部位？",
       "choices": [
-        "甲母（nail matrix）",
+        "甲母质（nail matrix）",
         "甲床（nail bed）",
         "游离缘（free edge）",
         "角质层（stratum corneum）"
@@ -2507,7 +2507,7 @@
       "explanation": "甲炎是生成指甲的区域发炎；它和甲沟炎（paronychia）不同，甲沟炎是指甲周围皮肤褶的发炎。",
       "lockPoint": {
         "en": "Onychia is inside, at the matrix. Paronychia is around the nail, in the skin folds.",
-        "zh": "甲炎在里面的甲母；甲沟炎在指甲周围的皮肤褶。"
+        "zh": "甲炎在里面的甲母质；甲沟炎在指甲周围的皮肤褶。"
       }
     },
     {
@@ -6118,7 +6118,7 @@
       "choices": [
         "给工具消毒",
         "增加颜色和装饰",
-        "生成新的甲母（nail matrix）",
+        "生成新的甲母质（nail matrix）",
         "去除脚茧"
       ],
       "explanation": "彩色指甲油提供顾客选择的颜色；它不能消毒，也不能治疗指甲问题。",
@@ -6991,7 +6991,7 @@
         "治疗甲真菌（nail fungus）",
         "给活皮肤消毒",
         "增加长度、形状和强度",
-        "取代整个甲母（nail matrix）"
+        "取代整个甲母质（nail matrix）"
       ],
       "explanation": "人造指甲可以帮助修整和延长游离缘（free edge），但不能用来遮盖疾病，也不能代替对天然指甲的护理。",
       "lockPoint": {
@@ -7153,7 +7153,7 @@
       "id": "M26-477",
       "question": "检查延长甲的结构时，需要支撑的承重区域叫什么？",
       "choices": [
-        "皮肤下面的甲母（matrix）区",
+        "皮肤下面的甲母质（matrix）区",
         "受力区（stress area）",
         "近端甲襞（proximal nail fold）",
         "侧甲沟（lateral nail groove）"
@@ -7666,7 +7666,7 @@
         "甲油自己完全干了",
         "加固指甲和指甲分开",
         "指甲长得更快",
-        "甲母（nail matrix）露出来"
+        "甲母质（nail matrix）露出来"
       ],
       "explanation": "起翘是加固指甲和天然甲板（nail plate）分开形成的空隙；补填前要检查。",
       "lockPoint": {
@@ -7816,7 +7816,7 @@
       "choices": [
         "把天然指甲从根部也剪掉",
         "调整长度和形状",
-        "撕掉甲母（nail matrix）",
+        "撕掉甲母质（nail matrix）",
         "锉皮肤"
       ],
       "explanation": "粘好后，通常要把甲片剪短并锉成想要的形状，同时不能把天然指甲锉薄。",
@@ -7995,7 +7995,7 @@
       "question": "丝绸包甲（silk nail wraps）用来帮助做什么？",
       "choices": [
         "治愈真菌病",
-        "去除甲母（nail matrix）",
+        "去除甲母质（nail matrix）",
         "给甲床（nail bed）消毒",
         "加固或修补指甲"
       ],

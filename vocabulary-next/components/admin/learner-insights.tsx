@@ -13,12 +13,13 @@ import {
   type PracticeDay,
 } from "@/lib/nail-exam-insights"
 import {
-  PRACTICE_SESSION_KIND_LABELS,
+  PRACTICE_SESSION_TYPE_LABELS,
   countWords,
   formatMinutes,
+  practiceSessionType,
   summarizePracticeSources,
   type PracticeSession,
-  type PracticeSessionKind,
+  type PracticeSessionType,
 } from "@/lib/nail-exam-practice-sessions"
 import {
   NAIL_EXAM_LEARNER_NAME_MAX,
@@ -202,7 +203,7 @@ function SessionRow({ session, nameOf, showLearner }: { session: PracticeSession
       <div className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           {showLearner && <p className="truncate text-sm font-semibold">{nameOf(session.learnerId)}</p>}
-          <span className="rounded-full bg-[#e7f4f5] px-2 py-0.5 text-[11px] font-semibold text-[#0b6c78]">{PRACTICE_SESSION_KIND_LABELS[session.kind]}</span>
+          <span className="rounded-full bg-[#e7f4f5] px-2 py-0.5 text-[11px] font-semibold text-[#0b6c78]">{PRACTICE_SESSION_TYPE_LABELS[practiceSessionType(session)]}</span>
           <p className="min-w-0 truncate text-sm text-[#463044]">{session.title}</p>
         </div>
         <p className="mt-1 text-xs text-[#8b7589]">
@@ -238,7 +239,7 @@ export function PracticeSessionsSection({
   loadError: boolean
 }) {
   const [learner, setLearner] = useState("all")
-  const [kind, setKind] = useState<"all" | PracticeSessionKind>("all")
+  const [type, setType] = useState<"all" | PracticeSessionType>("all")
   const [shown, setShown] = useState(SESSIONS_PAGE_SIZE)
   const learners = useMemo(
     () => [...new Set(sessions.map((session) => session.learnerId))].sort((a, b) => nameOf(a).localeCompare(nameOf(b))),
@@ -248,9 +249,9 @@ export function PracticeSessionsSection({
     () =>
       sessions
         .filter((session) => learner === "all" || session.learnerId === learner)
-        .filter((session) => kind === "all" || session.kind === kind)
+        .filter((session) => type === "all" || practiceSessionType(session) === type)
         .sort((a, b) => b.startedAt - a.startedAt),
-    [kind, learner, sessions],
+    [type, learner, sessions],
   )
   const sources = useMemo(() => summarizePracticeSources(filtered).slice(0, 8), [filtered])
   const totalSeconds = filtered.reduce((sum, session) => sum + session.activeSeconds, 0)
@@ -262,13 +263,13 @@ export function PracticeSessionsSection({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 id="practice-sessions-heading" className="flex items-center gap-2 font-[family-name:var(--font-outfit)] text-lg font-semibold"><Layers size={19} className="text-[#0e8fa0]" aria-hidden="true" /> Word reels &amp; study cards</h2>
-            <p className="mt-0.5 text-xs text-[#9a8798]">Word reels, study cards, and the look-alike drill in {periodLabel} · {filtered.length} visits · {formatMinutes(totalSeconds)}</p>
+            <p className="mt-0.5 text-xs text-[#9a8798]">Word reels, study cards, Anatomy Pictures, and the look-alike drill in {periodLabel} · {filtered.length} visits · {formatMinutes(totalSeconds)}</p>
           </div>
           <button type="button" disabled={filtered.length === 0} onClick={() => downloadCsv(`nail-exam-reels-${new Date().toISOString().slice(0, 10)}.csv`, practiceSessionsToCsv(filtered, nameOf))} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#e2d5de] bg-white px-3.5 text-sm font-semibold text-[#6e5669] transition hover:bg-[#faf5f8] disabled:opacity-50"><Download size={16} aria-hidden="true" /> Download CSV</button>
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           <label className="text-xs font-semibold text-[#8b7589]">Learner<select value={learner} onChange={(event) => { setLearner(event.target.value); setShown(SESSIONS_PAGE_SIZE) }} className={selectClass}><option value="all">All learners</option>{learners.map((id) => <option key={id} value={id}>{nameOf(id)}</option>)}</select></label>
-          <label className="text-xs font-semibold text-[#8b7589]">Type<select value={kind} onChange={(event) => { setKind(event.target.value as "all" | PracticeSessionKind); setShown(SESSIONS_PAGE_SIZE) }} className={selectClass}><option value="all">All types</option>{(Object.keys(PRACTICE_SESSION_KIND_LABELS) as PracticeSessionKind[]).map((item) => <option key={item} value={item}>{PRACTICE_SESSION_KIND_LABELS[item]}</option>)}</select></label>
+          <label className="text-xs font-semibold text-[#8b7589]">Type<select value={type} onChange={(event) => { setType(event.target.value as "all" | PracticeSessionType); setShown(SESSIONS_PAGE_SIZE) }} className={selectClass}><option value="all">All types</option>{(Object.keys(PRACTICE_SESSION_TYPE_LABELS) as PracticeSessionType[]).map((item) => <option key={item} value={item}>{PRACTICE_SESSION_TYPE_LABELS[item]}</option>)}</select></label>
         </div>
       </div>
       {loadError ? (
@@ -282,7 +283,7 @@ export function PracticeSessionsSection({
             <ul className="grid gap-2 sm:grid-cols-2">
               {sources.map((source) => (
                 <li key={`${source.kind}:${source.sourceId}`} className="flex items-center justify-between gap-3 rounded-xl bg-[#f6fbfb] px-3 py-2">
-                  <div className="min-w-0"><p className="truncate text-sm font-semibold text-[#36223a]">{source.title}</p><p className="text-xs text-[#6e7f82]">{PRACTICE_SESSION_KIND_LABELS[source.kind]} · {source.sessions} {source.sessions === 1 ? "visit" : "visits"} · {source.cardsSeen} {source.kind === "look-alike" ? "questions" : "cards"}</p></div>
+                  <div className="min-w-0"><p className="truncate text-sm font-semibold text-[#36223a]">{source.title}</p><p className="text-xs text-[#6e7f82]">{PRACTICE_SESSION_TYPE_LABELS[practiceSessionType(source)]} · {source.sessions} {source.sessions === 1 ? "visit" : "visits"} · {source.cardsSeen} {source.kind === "look-alike" ? "questions" : "cards"}</p></div>
                   <p className="shrink-0 text-sm font-semibold text-[#0b6c78]">{formatMinutes(source.activeSeconds)}</p>
                 </li>
               ))}
@@ -342,7 +343,12 @@ export function LearnerDetailPanel({
   const hasMissedData = attempts.some((attempt) => attempt.missed !== undefined)
   const sources = useMemo(() => summarizePracticeSources(sessions), [sessions])
   const lookedUp = useMemo(() => countWords(sessions.map((session) => session.hardWordsOpened), 24), [sessions])
-  const drillMissed = useMemo(() => countWords(sessions.map((session) => session.wordsMissed), 24), [sessions])
+  const [drillMissed, anatomyMissed] = useMemo(() => {
+    const isAnatomy = (session: PracticeSession) => practiceSessionType(session) === "anatomy"
+    return [sessions.filter((session) => !isAnatomy(session)), sessions.filter(isAnatomy)].map((group) =>
+      countWords(group.map((session) => session.wordsMissed), 24),
+    )
+  }, [sessions])
   const sortedSessions = useMemo(() => [...sessions].sort((a, b) => b.startedAt - a.startedAt), [sessions])
   const lastUsed = Math.max(lastActiveAt, ...sessions.map((session) => session.lastSeenAt), ...attempts.map((attempt) => attempt.completedAt ?? attempt.startedAt ?? 0))
 
@@ -415,13 +421,13 @@ export function LearnerDetailPanel({
           </section>
 
           <section className="rounded-3xl border border-[#eadde5] bg-white p-5">
-            <SectionHeading detail="Word reels, study cards, and the look-alike drill">Reels &amp; study cards</SectionHeading>
+            <SectionHeading detail="Word reels, study cards, Anatomy Pictures, and the look-alike drill">Reels &amp; study cards</SectionHeading>
             {sessions.length === 0 ? <p className="text-sm text-[#9a8798]">No reel or study card use recorded yet.</p> : (
               <>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {sources.map((source) => (
                     <li key={`${source.kind}:${source.sourceId}`} className="flex items-center justify-between gap-3 rounded-xl bg-[#f6fbfb] px-3 py-2">
-                      <div className="min-w-0"><p className="truncate text-sm font-semibold text-[#36223a]">{source.title}</p><p className="text-xs text-[#6e7f82]">{PRACTICE_SESSION_KIND_LABELS[source.kind]} · {source.sessions} {source.sessions === 1 ? "visit" : "visits"} · {source.cardsSeen} {source.kind === "look-alike" ? "questions" : "cards"} · {formatRelativeTime(source.lastUsedAt)}</p></div>
+                      <div className="min-w-0"><p className="truncate text-sm font-semibold text-[#36223a]">{source.title}</p><p className="text-xs text-[#6e7f82]">{PRACTICE_SESSION_TYPE_LABELS[practiceSessionType(source)]} · {source.sessions} {source.sessions === 1 ? "visit" : "visits"} · {source.cardsSeen} {source.kind === "look-alike" ? "questions" : "cards"} · {formatRelativeTime(source.lastUsedAt)}</p></div>
                       <p className="shrink-0 text-sm font-semibold text-[#0b6c78]">{formatMinutes(source.activeSeconds)}</p>
                     </li>
                   ))}
@@ -429,6 +435,7 @@ export function LearnerDetailPanel({
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div><p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#6e5669]"><BookOpen size={14} aria-hidden="true" /> Words they looked up</p><WordChips words={lookedUp} empty="No word cards opened yet." /></div>
                   <div><p className="mb-2 text-xs font-semibold text-[#6e5669]">Words missed in the look-alike drill</p><WordChips words={drillMissed} empty="None missed." /></div>
+                  <div><p className="mb-2 text-xs font-semibold text-[#6e5669]">Body parts missed in Anatomy Pictures</p><WordChips words={anatomyMissed} empty="None missed." /></div>
                 </div>
                 <div className="-mx-5 mt-4 border-t border-[#f0e7ed]">
                   <ol className="divide-y divide-[#f0e7ed]">{sortedSessions.slice(0, sessionsShown).map((session) => <SessionRow key={session.sessionId} session={session} nameOf={nameOf} showLearner={false} />)}</ol>
