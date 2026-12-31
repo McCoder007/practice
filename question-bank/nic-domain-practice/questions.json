@@ -10753,7 +10753,7 @@
       "correctChoice": "b",
       "explanation": {
         "en": "A stainless-steel metal pusher is designed to gently scrape cuticle tissue from the nail plate. Used roughly, it can groove the plate, damage the matrix, or make tiny skin openings that let microbes in.",
-        "zh": "不锈钢钢推用来轻轻刮掉甲面上的死皮组织。用力过猛会在甲面刮出沟槽、伤到甲母（matrix），或在皮肤上造成细小伤口，让微生物进入。"
+        "zh": "不锈钢钢推用来轻轻刮掉甲面上的死皮组织。用力过猛会在甲面刮出沟槽、伤到甲母质（matrix），或在皮肤上造成细小伤口，让微生物进入。"
       },
       "lockPoint": {
         "en": "Hold it like a pencil, tipped low at 20 to 30 degrees: scrape, never dig.",
@@ -14722,7 +14722,7 @@
         {
           "id": "a",
           "en": "They contain the nail matrix",
-          "zh": "老茧里有甲母"
+          "zh": "老茧里有甲母质"
         },
         {
           "id": "b",

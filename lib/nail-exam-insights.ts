@@ -1,7 +1,8 @@
 /** Numbers for the insights page that combine tests and practice sessions. */
 
 import {
-  PRACTICE_SESSION_KIND_LABELS,
+  PRACTICE_SESSION_TYPE_LABELS,
+  practiceSessionType,
   type PracticeSession,
 } from "./nail-exam-practice-sessions.ts"
 import {
@@ -195,7 +196,7 @@ export function practiceSessionsToCsv(
   const rows = sessions.map((session) => [
     nameOf(session.learnerId),
     session.learnerId,
-    PRACTICE_SESSION_KIND_LABELS[session.kind],
+    PRACTICE_SESSION_TYPE_LABELS[practiceSessionType(session)],
     session.title,
     pacificDateTime(session.startedAt),
     pacificDateTime(session.lastSeenAt),

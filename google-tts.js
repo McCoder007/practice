@@ -105,6 +105,10 @@ class GoogleTTSManager {
         // promise immediately — pause() alone does not fire onended/onerror,
         // which would leave the promise (and the audio queue) hanging.
         this._pendingPlaybackResolve = null;
+
+        // Goes up each time stop() is called, so words still loading at that
+        // moment can tell they are no longer wanted.
+        this._stopCount = 0;
     }
 
     /**
@@ -141,6 +145,12 @@ class GoogleTTSManager {
 
     // Stop any ongoing speech
     stop() {
+        this._stopCount += 1;
+        this._stopPlayback();
+    }
+
+    // Silence what is playing now, without cancelling words that are still loading.
+    _stopPlayback() {
         this.isPlaying = false;
 
         if (this.persistentAudio) {
@@ -206,7 +216,7 @@ class GoogleTTSManager {
         return new Promise((resolve, reject) => {
             try {
                 // Stop any current playback on the persistent element and resolve pending promises
-                this.stop();
+                this._stopPlayback();
 
                 // Ensure persistent element exists (fallback if warmAudioSession
                 // was never called, e.g., on desktop or first load)
@@ -347,22 +357,47 @@ class GoogleTTSManager {
         });
     }
 
+    // Speak with the phone's or computer's own voice. Settles when the speech ends.
+    speakWithBrowserVoice(text, speakingRate) {
+        return new Promise((resolve, reject) => {
+            const utterance = this.browserTTS.speak(stripSsmlToPlain(text), speakingRate);
+            if (!utterance) {
+                resolve();
+                return;
+            }
+            utterance.onend = () => resolve();
+            utterance.onerror = (event) => {
+                // Stopped on purpose (Next, or another word touched). Not a failure:
+                // rejecting here would make the caller say the old words again.
+                if (event.error === 'interrupted' || event.error === 'canceled') resolve();
+                else reject(new Error(`Browser TTS error: ${event.error}`));
+            };
+        });
+    }
+
     // Call Google Text-to-Speech API
     // `speakingRate` is Google's speed (0.9 is the app's normal). Each speed is
     // cached separately so normal and slow audio don't overwrite each other.
     async synthesizeSpeech(text, isPreInit = false, speakingRate = 0.9) {
         const cacheKey = speakingRate === 0.9 ? text : `${text}@@rate=${speakingRate}`;
+        // True once stop() was called after this request (Next, another word touched):
+        // the learner has moved on, so these words must not start late.
+        const stopCount = this._stopCount;
+        const wasStopped = () => !isPreInit && this._stopCount !== stopCount;
 
         // A saved clip needs no network and no API key.
         const clipFile = await this.findClip(text, speakingRate);
+        if (wasStopped()) return true;
         if (clipFile) {
             // Preloading only warms Google's audio, so a saved clip has nothing to load.
             if (isPreInit) return true;
             try {
                 const base64 = await this.loadClipBase64(clipFile);
+                if (wasStopped()) return true;
                 await this.playAudioFromBase64(base64);
                 return true;
             } catch (error) {
+                if (wasStopped()) return true;
                 console.warn('Saved clip failed, using Google or the phone voice:', error);
             }
         }
@@ -373,15 +408,7 @@ class GoogleTTSManager {
             if (isPreInit) {
                 return false;
             }
-            return new Promise((resolve, reject) => {
-                const utterance = this.browserTTS.speak(stripSsmlToPlain(text), speakingRate);
-                if (utterance) {
-                    utterance.onend = () => resolve();
-                    utterance.onerror = (event) => reject(new Error(`Browser TTS error: ${event.error}`));
-                } else {
-                    resolve();
-                }
-            });
+            return this.speakWithBrowserVoice(text, speakingRate);
         }
 
         // Check if API key is the placeholder
@@ -390,15 +417,7 @@ class GoogleTTSManager {
             if (isPreInit) {
                 return false;
             }
-            return new Promise((resolve, reject) => {
-                const utterance = this.browserTTS.speak(stripSsmlToPlain(text), speakingRate);
-                if (utterance) {
-                    utterance.onend = () => resolve();
-                    utterance.onerror = (event) => reject(new Error(`Browser TTS error: ${event.error}`));
-                } else {
-                    resolve();
-                }
-            });
+            return this.speakWithBrowserVoice(text, speakingRate);
         }
 
         // Check cache first (skip for pre-init)
@@ -408,6 +427,7 @@ class GoogleTTSManager {
                 this.isInitialized = true;
                 return true;
             } catch (error) {
+                if (wasStopped()) return true;
                 console.error('Error playing cached audio:', error);
                 // Continue to try fetching fresh audio
             }
@@ -472,10 +492,12 @@ class GoogleTTSManager {
             }
 
             // Play the audio
+            if (wasStopped()) return true;
             await this.playAudioFromBase64(data.audioContent);
             return true;
 
         } catch (error) {
+            if (wasStopped()) return true;
             console.error('Google TTS error:', error);
 
             if (isPreInit) {
@@ -483,15 +505,7 @@ class GoogleTTSManager {
             }
 
             // Fall back to browser TTS
-            return new Promise((resolve, reject) => {
-                const utterance = this.browserTTS.speak(stripSsmlToPlain(text), speakingRate);
-                if (utterance) {
-                    utterance.onend = () => resolve();
-                    utterance.onerror = (event) => reject(new Error(`Browser TTS error: ${event.error}`));
-                } else {
-                    resolve();
-                }
-            });
+            return this.speakWithBrowserVoice(text, speakingRate);
         }
     }
 

@@ -112,7 +112,7 @@ D. Between the toes / 脚趾之间
 
 **10. Why should calluses be softened and smoothed, not removed?**  
 为什么老茧（callus）只能软化、磨平，而不是去除？  
-A. They contain the nail matrix / 老茧里有甲母  
+A. They contain the nail matrix / 老茧里有甲母质  
 B. They grow back in one day / 老茧一天就会长回来  
 C. Removing them takes too long / 去除老茧太花时间  
 D. They protect the skin underneath / 老茧保护下面的皮肤 ✅  
