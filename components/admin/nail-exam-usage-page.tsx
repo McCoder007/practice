@@ -3,12 +3,12 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react"
 
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type Auth, type User } from "firebase/auth"
-import { Activity, ArrowLeft, Award, BookOpenCheck, CheckCircle2, ChevronDown, Clock3, Download, Eye, EyeOff, Layers, ListChecks, LogOut, PanelRightOpen, RefreshCw, Sparkles, Timer, Users } from "lucide-react"
+import { Activity, ArrowLeft, Award, Bone, BookOpenCheck, CheckCircle2, ChevronDown, Clock3, Download, Eye, EyeOff, Layers, ListChecks, LogOut, PanelRightOpen, RefreshCw, Sparkles, Target, Timer, Users } from "lucide-react"
 import Link from "next/link"
 
 import { LearnerDetailPanel, PracticeSessionsSection, downloadCsv, formatClock } from "@/components/admin/learner-insights"
 import { getFirebaseApp } from "@/lib/firebase-app"
-import { attemptTestSeconds } from "@/lib/nail-exam-insights"
+import { attemptTestSeconds, practiceScorePercent, recentActivity, summarizeAnatomy, type RecentActivityItem } from "@/lib/nail-exam-insights"
 import { formatMinutes, type PracticeSession } from "@/lib/nail-exam-practice-sessions"
 import { loadLearnerNames, loadNailExamAttempts, loadNailExamLearnerActivity, loadPracticeSessions, saveLearnerName } from "@/lib/nail-exam-usage-store"
 import { NAIL_EXAM_RECENT_HISTORY_LIMIT, attemptProgress, attemptScorePercent, attemptsToCsv, formatDuration, formatRelativeTime, learnerAlias, recentAttemptsPerLearner, startOfPacificDay, summarizeLearnerTests, type NailExamAttempt, type NailExamLearnerActivity } from "@/lib/nail-exam-usage"
@@ -97,6 +97,33 @@ function Score({ attempt }: { attempt: NailExamAttempt }) {
   return <div className="text-right"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#a04f78]">Score</p><p className="text-lg font-bold tabular-nums text-[#36223a]">{attempt.correct}<span className="font-medium text-[#7d687e]">/{attempt.questionCount}</span></p><p className="text-xs font-medium text-[#8b7589]">{percent}%</p></div>
 }
 
+function AnatomyScore({ session }: { session: PracticeSession }) {
+  const percent = practiceScorePercent(session)
+  if (percent === null) {
+    // Learn cards have no score.
+    return <div className="text-right"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b6c78]">Cards</p><p className="text-lg font-bold tabular-nums text-[#36223a]">{session.cardsSeen}</p></div>
+  }
+  return <div className="text-right"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b6c78]">Right</p><p className="text-lg font-bold tabular-nums text-[#36223a]">{session.correct}<span className="font-medium text-[#7d687e]">/{session.answered}</span></p><p className="text-xs font-medium text-[#8b7589]">{percent}%</p></div>
+}
+
+function RecentActivityRow({ item, nameOf }: { item: RecentActivityItem; nameOf: (learnerId: string) => string }) {
+  const isTest = item.kind === "test"
+  const startedAt = isTest ? item.attempt.startedAt : item.session.startedAt
+  return (
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-5 py-4 transition hover:bg-[#fdfafd] sm:px-6">
+      <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-2"><span className={`size-2 shrink-0 rounded-full ${isTest ? "bg-[#c27ba0]" : "bg-[#0e8fa0]"}`} /><p className="truncate font-semibold">{nameOf(isTest ? item.attempt.learnerId : item.session.learnerId)}</p></div>
+        <p className="mt-1 truncate text-sm text-[#725d70]">{isTest ? item.attempt.sessionTitle : item.session.title}</p>
+        <p className="mt-1 text-xs text-[#a18f9e]">
+          {startedAt !== null ? `${formatRelativeTime(startedAt)} · ${formatClock(startedAt)}` : "Start time unavailable"}
+          {!isTest && ` · ${formatMinutes(item.session.activeSeconds)}${item.session.reachedEnd ? "" : " · not finished"}`}
+        </p>
+      </div>
+      {isTest ? <Score attempt={item.attempt} /> : <AnatomyScore session={item.session} />}
+    </li>
+  )
+}
+
 function MetricCard({ label, value, detail, icon: Icon }: { label: string; value: string | number; detail: string; icon: typeof Activity }) {
   return (
     <article className="rounded-2xl border border-[#eadde5] bg-white p-4 shadow-[0_8px_30px_rgba(78,42,68,0.06)] sm:p-5">
@@ -119,7 +146,7 @@ export function NailExamUsageAdminPage() {
   const [learnerActivity, setLearnerActivity] = useState<NailExamLearnerActivity[]>([])
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState("")
-  const [period, setPeriod] = useState<Period>("7d")
+  const [period, setPeriod] = useState<Period>("1d")
   const [groupsOnly, setGroupsOnly] = useState(false)
   const [lastRefreshedAt, setLastRefreshedAt] = useState<number | null>(null)
   const [collapsedLearnerTimelines, setCollapsedLearnerTimelines] = useState<Set<string>>(new Set())
@@ -257,6 +284,8 @@ export function NailExamUsageAdminPage() {
   const learners = new Set([...visibleAttempts.map((attempt) => attempt.learnerId), ...visibleSessions.map((session) => session.learnerId)]).size
   const testSeconds = visibleAttempts.reduce((sum, attempt) => sum + attemptTestSeconds(attempt), 0)
   const practiceSeconds = visibleSessions.reduce((sum, session) => sum + session.activeSeconds, 0)
+  const anatomy = useMemo(() => summarizeAnatomy(visibleSessions), [visibleSessions])
+  const recentItems = useMemo(() => recentActivity(visibleAttempts, visibleSessions), [visibleAttempts, visibleSessions])
   const completionRate = visibleAttempts.length ? Math.round((completed.length / visibleAttempts.length) * 100) : 0
   const averageScore = completed.length ? Math.round(completed.reduce((total, attempt) => total + ((attempt.correct || 0) / attempt.questionCount) * 100, 0) / completed.length) : 0
   const attemptsByLearner = useMemo(() => recentAttemptsPerLearner(includedAttempts), [includedAttempts])
@@ -394,6 +423,8 @@ export function NailExamUsageAdminPage() {
     { label: "Average score", value: `${averageScore}%`, detail: completed.length ? `Across ${completed.length} completions` : "No completed exams yet", icon: Award },
     { label: "Test time", value: formatMinutes(testSeconds), detail: "Start to finish, per test", icon: Timer },
     { label: "Reels & cards", value: formatMinutes(practiceSeconds), detail: `${visibleSessions.length} visits · active time only`, icon: Layers },
+    { label: "Anatomy Pictures", value: anatomy.visits, detail: anatomy.visits ? `Visits · ${formatMinutes(anatomy.activeSeconds)} active` : "No visits yet", icon: Bone },
+    { label: "Anatomy score", value: anatomy.percent === null ? "—" : `${anatomy.percent}%`, detail: anatomy.answered ? `${anatomy.correct} of ${anatomy.answered} answers right` : "No answers yet", icon: Target },
   ]
   const includedLearnerCount = allLearnerIds.filter((learnerId) => !excludedLearnerIds.has(learnerId)).length
   const allLearnersExcluded = allLearnerIds.length > 0 && includedLearnerCount === 0
@@ -405,14 +436,14 @@ export function NailExamUsageAdminPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-sm font-medium text-[#8b7589]">A clear view of practice, persistence, and progress.</p><p className="mt-1 text-xs text-[#a18f9e]">Learners are shown with private, device-based aliases. Open a learner&apos;s details to give them a name.</p></div><div className="flex flex-wrap items-center gap-2"><div className="flex max-w-full overflow-x-auto rounded-xl border border-[#e3d7df] bg-white p-1" aria-label="Reporting period">{(Object.keys(PERIOD_LABELS) as Period[]).map((item) => <button key={item} type="button" onClick={() => setPeriod(item)} aria-label={item === "today" ? "Today in Pacific Time" : undefined} aria-pressed={period === item} className={`min-h-9 shrink-0 rounded-lg px-3 text-xs font-semibold transition ${period === item ? "bg-[#5f2949] text-white shadow-sm" : "text-[#7d687e] hover:bg-[#faf5f8]"}`}>{PERIOD_LABELS[item]}</button>)}</div>{lastRefreshedAt && <p className="text-xs text-[#a18f9e]">Last refreshed {formatRelativeTime(lastRefreshedAt)}</p>}<button type="button" onClick={() => setGroupsOnly((current) => !current)} aria-pressed={groupsOnly} title="Only count fixed question groups (chapter/chunk sessions), not random practice draws" className={`min-h-9 shrink-0 rounded-xl border px-3 text-xs font-semibold transition ${groupsOnly ? "border-[#5f2949] bg-[#5f2949] text-white shadow-sm" : "border-[#e3d7df] bg-white text-[#7d687e] hover:bg-[#faf5f8]"}`}>App groups only</button><button type="button" onClick={() => void refresh()} disabled={loading} aria-label="Refresh activity" className="grid size-11 place-items-center rounded-xl border border-[#e3d7df] bg-white text-[#765c70] transition hover:bg-[#faf5f8] disabled:opacity-50"><RefreshCw size={17} className={loading ? "animate-spin" : ""} /></button></div></div>
         {loadError && <p role="alert" className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{loadError}</p>}
         {allLearnerIds.length > 0 && <section aria-labelledby="learner-filter-heading" className="mt-5 rounded-2xl border border-[#eadde5] bg-white/80 p-4 shadow-[0_6px_24px_rgba(78,42,68,0.04)]"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 id="learner-filter-heading" className="text-sm font-semibold text-[#4b3448]">Learners included in stats</h2><p className="mt-0.5 text-xs text-[#9a8798]">{includedLearnerCount} of {allLearnerIds.length} included · saved on this device</p></div>{excludedLearnerIds.size > 0 && <button type="button" onClick={includeAllLearnersInStats} className="min-h-9 rounded-lg px-3 text-xs font-semibold text-[#8a3f68] transition hover:bg-[#f8edf4]">Include all</button>}</div><div className="mt-3 flex flex-wrap gap-2">{allLearnerIds.map((learnerId) => { const included = !excludedLearnerIds.has(learnerId); return <button key={learnerId} type="button" onClick={() => toggleLearnerInStats(learnerId)} aria-pressed={included} aria-label={`${included ? "Exclude" : "Include"} ${nameOf(learnerId)} in stats`} className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#ead7e2] ${included ? "border-[#d9c8d3] bg-white text-[#5f2949] hover:bg-[#faf5f8]" : "border-[#e5dce2] bg-[#f3eef1] text-[#998895] hover:bg-[#eee6eb]"}`}>{included ? <Eye size={15} aria-hidden="true" /> : <EyeOff size={15} aria-hidden="true" />}<span>{nameOf(learnerId)}</span><span className="text-[10px] font-bold uppercase tracking-wide opacity-70">{included ? "On" : "Off"}</span></button> })}</div></section>}
-        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</section>
+        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{metrics.map((metric) => <MetricCard key={metric.label} {...metric} />)}</section>
         {!loading && !loadError && visibleAttempts.length === 0 && visibleSessions.length === 0 ? (
           <section className="mt-6 rounded-3xl border border-dashed border-[#d8c4d1] bg-white/60 px-6 py-14 text-center"><span className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#f1e3ec] text-[#965171]"><Activity size={22} /></span><h2 className="mt-4 text-lg font-semibold">{allLearnersExcluded ? "All learners are excluded" : "No activity in this period"}</h2><p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#826f80]">{allLearnersExcluded ? "Turn a learner back on above to include their activity in the page." : "A test appears when someone opens a Multiple Choice session, and its score is added when they finish. Word reels and study cards appear as soon as someone uses them."}</p></section>
         ) : (
           <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-            <section className="overflow-hidden rounded-3xl border border-[#eadde5] bg-white shadow-[0_8px_30px_rgba(78,42,68,0.05)]"><div className="flex items-center justify-between border-b border-[#eee4ea] px-5 py-4 sm:px-6"><div><h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">Recent activity</h2><p className="text-xs text-[#9a8798]">Newest exam starts first</p></div><a href="#all-tests" className="rounded-full bg-[#f7edf3] px-2.5 py-1 text-xs font-semibold text-[#8d4a6d] transition hover:bg-[#f0dfe9]">See all {visibleAttempts.length}</a></div><ol className="divide-y divide-[#f0e7ed]">{visibleAttempts.slice(0, 12).map((attempt) => <li key={attempt.attemptId} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 px-5 py-4 transition hover:bg-[#fdfafd] sm:px-6"><div className="min-w-0"><div className="flex min-w-0 items-center gap-2"><span className="size-2 shrink-0 rounded-full bg-[#c27ba0]" /><p className="truncate font-semibold">{nameOf(attempt.learnerId)}</p></div><p className="mt-1 truncate text-sm text-[#725d70]">{attempt.sessionTitle}</p><p className="mt-1 text-xs text-[#a18f9e]">{attempt.startedAt !== null ? `${formatRelativeTime(attempt.startedAt)} · ${formatClock(attempt.startedAt)}` : "Start time unavailable"}</p></div><Score attempt={attempt} /></li>)}</ol></section>
+            <section className="overflow-hidden rounded-3xl border border-[#eadde5] bg-white shadow-[0_8px_30px_rgba(78,42,68,0.05)]"><div className="flex items-center justify-between border-b border-[#eee4ea] px-5 py-4 sm:px-6"><div><h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">Recent activity</h2><p className="text-xs text-[#9a8798]">Tests and Anatomy Pictures, newest first</p></div><div className="flex shrink-0 flex-wrap justify-end gap-1.5">{visibleAttempts.length > 0 && <a href="#all-tests" className="rounded-full bg-[#f7edf3] px-2.5 py-1 text-xs font-semibold text-[#8d4a6d] transition hover:bg-[#f0dfe9]">All tests · {visibleAttempts.length}</a>}{anatomy.visits > 0 && <a href="#practice-sessions" className="rounded-full bg-[#e7f4f5] px-2.5 py-1 text-xs font-semibold text-[#0b6c78] transition hover:bg-[#d6ecee]">Anatomy · {anatomy.visits}</a>}</div></div>{recentItems.length === 0 && <p className="px-5 py-10 text-center text-sm text-[#9a8798] sm:px-6">No tests or Anatomy Pictures in this period.</p>}<ol className="divide-y divide-[#f0e7ed]">{recentItems.map((item) => <RecentActivityRow key={`${item.kind}:${item.id}`} item={item} nameOf={nameOf} />)}</ol></section>
             <div className="space-y-6">
-              <section className="rounded-3xl border border-[#eadde5] bg-white p-5 shadow-[0_8px_30px_rgba(78,42,68,0.05)]"><h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">Practice mix</h2><p className="mt-1 text-xs text-[#9a8798]">Starts by question bank</p><div className="mt-5 space-y-4">{bankSummary.map((bank) => <div key={bank.name}><div className="flex items-center justify-between gap-3 text-sm"><p className="truncate font-medium">{bank.name}</p><p className="shrink-0 text-xs text-[#8d778a]">{bank.completed}/{bank.starts} finished</p></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-[#f1e7ed]"><div className="h-full rounded-full bg-gradient-to-r from-[#7c345b] to-[#c47aa0]" style={{ width: `${(bank.starts / maxBankStarts) * 100}%` }} /></div></div>)}</div></section>
+              <section className="rounded-3xl border border-[#eadde5] bg-white p-5 shadow-[0_8px_30px_rgba(78,42,68,0.05)]"><h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">Practice mix</h2><p className="mt-1 text-xs text-[#9a8798]">Starts by question bank</p><div className="mt-5 space-y-4">{bankSummary.length === 0 && <p className="text-sm text-[#9a8798]">No tests in this period.</p>}{bankSummary.map((bank) => <div key={bank.name}><div className="flex items-center justify-between gap-3 text-sm"><p className="truncate font-medium">{bank.name}</p><p className="shrink-0 text-xs text-[#8d778a]">{bank.completed}/{bank.starts} finished</p></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-[#f1e7ed]"><div className="h-full rounded-full bg-gradient-to-r from-[#7c345b] to-[#c47aa0]" style={{ width: `${(bank.starts / maxBankStarts) * 100}%` }} /></div></div>)}</div></section>
               <section className="rounded-3xl bg-[#5f2949] p-5 text-white shadow-[0_16px_40px_rgba(75,34,59,0.18)]"><div className="flex items-center gap-2"><Users size={18} className="text-[#efbfd7]" /><h2 className="font-[family-name:var(--font-outfit)] text-lg font-semibold">Last app activity</h2></div><ol className="mt-4 divide-y divide-white/10">{learnerTimelines.slice(0, 6).map((learner) => <li key={learner.learnerId} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"><p className="min-w-0 truncate text-sm font-semibold">{nameOf(learner.learnerId)}</p><div className="shrink-0 text-right"><p className="text-sm font-semibold">{learner.lastActiveAt ? formatRelativeTime(learner.lastActiveAt) : "Not recorded"}</p>{learner.lastActiveAt > 0 && <p className="mt-0.5 text-xs text-white/55">{formatClock(learner.lastActiveAt)}</p>}</div></li>)}</ol></section>
             </div>
           </div>

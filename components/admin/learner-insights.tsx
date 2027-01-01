@@ -8,6 +8,7 @@ import {
   attemptTestSeconds,
   mostMissedQuestions,
   practiceByDay,
+  practiceScorePercent,
   practiceSessionsToCsv,
   scoresByBank,
   type PracticeDay,
@@ -198,6 +199,7 @@ export function RenameLearnerForm({
 
 function SessionRow({ session, nameOf, showLearner }: { session: PracticeSession; nameOf: (id: string) => string; showLearner: boolean }) {
   const isDrill = session.kind === "look-alike"
+  const percent = practiceScorePercent(session)
   return (
     <li className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-5 py-3.5 sm:px-6">
       <div className="min-w-0">
@@ -219,7 +221,7 @@ function SessionRow({ session, nameOf, showLearner }: { session: PracticeSession
       </div>
       <div className="text-right text-xs text-[#6e5669]">
         <p className="flex items-center justify-end gap-1 text-sm font-semibold text-[#36223a]"><Timer size={13} aria-hidden="true" />{formatMinutes(session.activeSeconds)}</p>
-        <p className="mt-0.5">{isDrill ? `${session.correct}/${session.answered} right` : `${session.cardsSeen} cards`}</p>
+        <p className="mt-0.5">{isDrill ? `${session.correct}/${session.answered} right${percent === null ? "" : ` · ${percent}%`}` : `${session.cardsSeen} cards`}</p>
         {session.reachedEnd && <p className="mt-0.5 inline-flex items-center gap-1 text-[#0b6c78]"><CheckCircle2 size={12} aria-hidden="true" />Finished</p>}
       </div>
     </li>

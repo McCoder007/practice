@@ -24,6 +24,64 @@ export function attemptTestSeconds(attempt: NailExamAttempt): number {
   return Math.min(MAX_TEST_SECONDS, Math.max(0, Math.round((end - attempt.startedAt) / 1000)))
 }
 
+/** Share of answers that were right, or null when nothing was answered. */
+export function practiceScorePercent(session: Pick<PracticeSession, "answered" | "correct">): number | null {
+  return session.answered > 0 ? Math.round((session.correct / session.answered) * 100) : null
+}
+
+/** Anatomy Pictures visits only. */
+export function anatomySessions(sessions: PracticeSession[]): PracticeSession[] {
+  return sessions.filter((session) => practiceSessionType(session) === "anatomy")
+}
+
+export type AnatomySummary = {
+  visits: number
+  activeSeconds: number
+  answered: number
+  correct: number
+  /** Right answers out of all answers, or null when nothing was answered. */
+  percent: number | null
+}
+
+/** Totals for the Anatomy Pictures visits in the list. Learn cards add time but have no score. */
+export function summarizeAnatomy(sessions: PracticeSession[]): AnatomySummary {
+  const visits = anatomySessions(sessions)
+  const total = (key: "activeSeconds" | "answered" | "correct") => visits.reduce((sum, session) => sum + session[key], 0)
+  const answered = total("answered")
+  const correct = total("correct")
+  return {
+    visits: visits.length,
+    activeSeconds: total("activeSeconds"),
+    answered,
+    correct,
+    percent: practiceScorePercent({ answered, correct }),
+  }
+}
+
+export type RecentActivityItem =
+  | { kind: "test"; id: string; at: number; attempt: NailExamAttempt }
+  | { kind: "anatomy"; id: string; at: number; session: PracticeSession }
+
+/** Tests and Anatomy Pictures visits in one list, newest start first. */
+export function recentActivity(attempts: NailExamAttempt[], sessions: PracticeSession[], limit = 12): RecentActivityItem[] {
+  return [
+    ...attempts.map((attempt): RecentActivityItem => ({
+      kind: "test",
+      id: attempt.attemptId,
+      at: attempt.startedAt ?? attempt.completedAt ?? 0,
+      attempt,
+    })),
+    ...anatomySessions(sessions).map((session): RecentActivityItem => ({
+      kind: "anatomy",
+      id: session.sessionId,
+      at: session.startedAt,
+      session,
+    })),
+  ]
+    .sort((a, b) => b.at - a.at)
+    .slice(0, limit)
+}
+
 export type PracticeDay = {
   dayStart: number
   label: string
