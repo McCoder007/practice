@@ -6,8 +6,11 @@ import {
   attemptTestSeconds,
   mostMissedQuestions,
   practiceByDay,
+  practiceScorePercent,
   practiceSessionsToCsv,
+  recentActivity,
   scoresByBank,
+  summarizeAnatomy,
 } from "./nail-exam-insights.ts"
 import { createPracticeSession } from "./nail-exam-practice-sessions.ts"
 import { applyAttemptScore, buildStartedAttempt } from "./nail-exam-usage.ts"
@@ -118,4 +121,33 @@ test("the reels CSV labels an Anatomy Pictures quiz and keeps its score", () => 
   const [, row] = practiceSessionsToCsv([session], () => "Lan").split("\r\n")
   assert.ok(row.startsWith("Lan,l1,Anatomy Pictures,Anatomy Pictures: Kelly Pang questions,"))
   assert.ok(row.endsWith(",tibialis anterior,59,58"))
+})
+
+function visit(sessionId, kind, sourceId, startedAt, overrides = {}) {
+  return { ...createPracticeSession({ sessionId, learnerId: "l1", kind, sourceId, title: sourceId, startedAt }), ...overrides }
+}
+
+test("recent activity mixes tests and Anatomy Pictures visits, newest first", () => {
+  const sessions = [
+    visit("learn", "study-cards", "anatomy-learn", 3 * MINUTE),
+    visit("name", "look-alike", "anatomy-name", MINUTE),
+    visit("reel", "word-reel", "question-words", 4 * MINUTE),
+    visit("drill", "look-alike", "look-alike-words", 5 * MINUTE),
+  ]
+  const attempts = [attempt(2 * MINUTE), finished(0, 10, 9)]
+  const ids = (limit) => recentActivity(attempts, sessions, limit).map((item) => `${item.kind}:${item.id}`)
+  assert.deepEqual(ids(), ["anatomy:learn", "test:a-120000", "anatomy:name", "test:a-0"])
+  assert.deepEqual(ids(2), ["anatomy:learn", "test:a-120000"])
+})
+
+test("the anatomy score counts every answer and ignores other practice", () => {
+  const summary = summarizeAnatomy([
+    visit("learn", "study-cards", "anatomy-learn", 0, { activeSeconds: 60, cardsSeen: 9 }),
+    visit("name", "look-alike", "anatomy-name", 0, { activeSeconds: 30, answered: 10, correct: 9 }),
+    visit("find", "look-alike", "anatomy-find", 0, { activeSeconds: 30, answered: 2, correct: 0 }),
+    visit("drill", "look-alike", "look-alike-words", 0, { activeSeconds: 500, answered: 50, correct: 0 }),
+  ])
+  assert.deepEqual(summary, { visits: 3, activeSeconds: 120, answered: 12, correct: 9, percent: 75 })
+  assert.equal(summarizeAnatomy([]).percent, null)
+  assert.equal(practiceScorePercent({ answered: 0, correct: 0 }), null)
 })
